@@ -7,7 +7,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import BodyProfileForm
 from .models import BodyProfile, Food
-from .services import nutrition
+from .services import categories as category_names
+from .services import nutrition, text
 
 
 def profile(request):
@@ -62,13 +63,15 @@ def food_list(request):
     qs = visible_foods(request.user)
     q = request.GET.get('q', '').strip()
     category = request.GET.get('category', '').strip()
-    if q:
-        qs = qs.filter(name__icontains=q)
+    for word in text.search_words(q):  # accent-insensitive, Vietnamese or English
+        qs = qs.filter(search_key__contains=text.needle(word))
     if category:
         qs = qs.filter(category=category)
     page = Paginator(qs, 25).get_page(request.GET.get('page'))
-    categories = (visible_foods(request.user).exclude(category='')
-                  .order_by('category').values_list('category', flat=True).distinct())
+    names = (visible_foods(request.user).exclude(category='')
+             .order_by('category').values_list('category', flat=True).distinct())
+    # (value kept as the original USDA name, label translated for display)
+    categories = sorted(((c, category_names.category_vi(c)) for c in names), key=lambda x: x[1])
     return render(request, 'tracker/food_list.html', {
         'page': page, 'q': q, 'category': category, 'categories': categories,
         'total': qs.count(),

@@ -1,0 +1,307 @@
+fdc_id,name_vi
+167944,Bánh mì phô mai
+174924,Bánh mì trắng (loại sản xuất sẵn)
+172818,Bánh mì trắng ít natri (không muối)
+174925,Bánh mì trắng nướng
+172826,Bánh mì trắng nướng ít natri (không muối)
+174980,Bánh quy giòn sữa
+174987,Bánh sừng bò bơ (croissant)
+172802,Vỏ bánh hoành thánh (gồm cả vỏ chả giò)
+174771,"Thịt bò đuôi thăn (tri-tip), chỉ phần nạc, nướng lò"
+174772,"Thịt bò đuôi thăn (tri-tip), chỉ phần nạc, sống"
+168607,"Thịt bò ức (brisket), chỉ phần nạc, sống"
+170810,"Thịt bò nạm để hầm (chuck), cả nạc lẫn mỡ, sống"
+173357,"Thịt bò bắp vai (chuck), steak vai, cả nạc lẫn mỡ, sống"
+170197,Thịt bò muối dạng dải ăn sáng (chưa nấu)
+168608,"Thịt bò xay (bò nuôi bằng cỏ), sống"
+173110,"Thịt bò xay 93% nạc / 7% mỡ, sống"
+172161,"Thịt bò xay (không rõ hàm lượng mỡ), nấu chín"
+174000,"Thịt bò thăn lưng (phi lê), không xương, chỉ phần nạc, sống"
+168614,"Sườn bò, chỉ phần nạc, sống"
+169481,"Thịt bò vai (nấu nồi hoặc steak), không xương, chỉ phần nạc, sống"
+171198,"Thịt bò vai, không xương, chỉ phần nạc, hầm"
+168731,"Steak bò vai, không xương, chỉ phần nạc, nướng"
+169475,"Steak bò thăn vai (top blade), không xương, chỉ phần nạc, nướng"
+169478,"Steak bò thăn vai (top blade), không xương, chỉ phần nạc, sống"
+169547,"Thịt bò phi lê (tenderloin), cả nạc lẫn mỡ, sống"
+173117,"Steak bò phi lê, chỉ phần nạc, nướng"
+168635,"Steak bò thăn ngoại (top sirloin), chỉ phần nạc, nướng"
+174763,"Steak bò thăn ngoại (top sirloin), chỉ phần nạc, sống"
+170285,"Lúa mạch ngọc trai, nấu chín"
+170284,"Lúa mạch ngọc trai, sống"
+170289,Cám ngô (bắp) thô
+168920,Hạt ngô (bắp) trắng
+168904,"Mì ống rau củ, nấu chín"
+168905,Mì Trung Quốc (chow mein)
+169731,Mì trứng khô
+169732,"Mì trứng, nấu chín"
+168907,"Mì soba Nhật, nấu chín"
+168872,"Cám yến mạch, sống"
+169705,Yến mạch
+168910,"Mì ống nguyên cám, nấu chín"
+169738,"Mì ống nguyên cám, khô"
+168917,"Hạt quinoa, nấu chín"
+168874,"Hạt quinoa, chưa nấu"
+169704,"Gạo lứt hạt dài, nấu chín (cơm gạo lứt)"
+169703,"Gạo lứt hạt dài, sống"
+168878,"Cơm trắng (gạo trắng hạt dài, nấu chín)"
+168877,"Gạo trắng hạt dài, sống"
+168934,"Mì spaghetti tăng đạm, nấu chín"
+168937,"Mì spaghetti tăng đạm, khô"
+168912,"Mì spaghetti rau bina (cải bó xôi), nấu chín"
+168911,"Mì spaghetti rau bina (cải bó xôi), khô"
+168147,Gluten lúa mì
+169721,Lúa mì cứng (durum)
+171314,Bơ lọc (ghee)
+173410,Bơ mặn
+173411,"Bơ đánh bông, có muối"
+173430,Bơ không muối
+172175,Phô mai xanh (blue)
+172177,Phô mai brie
+173414,Phô mai cheddar
+170899,"Phô mai cheddar vị đậm, thái lát"
+171255,Kem sữa (half and half)
+172212,"Kem sữa (half and half), không béo"
+171257,"Kem chua (sour cream), lên men"
+172183,"Lòng trắng trứng gà, sống"
+173423,Trứng gà chiên
+173424,Trứng gà luộc
+171287,"Trứng gà nguyên quả, sống"
+172184,"Lòng đỏ trứng gà, sống"
+171280,Sữa trâu Ấn Độ
+170875,Sữa ít natri
+170882,Sữa cừu
+171265,"Sữa tươi nguyên kem (3,25% béo, bổ sung vitamin D)"
+173444,"Kem chua (sour cream), không béo"
+170905,"Sữa chua Hy Lạp vị trái cây, sữa nguyên kem"
+170887,"Sữa chua không đường, sữa tách béo"
+171284,"Sữa chua không đường, sữa nguyên kem"
+170906,"Sữa chua vani, không béo"
+171400,Mỡ bò
+173564,Mỡ gà
+173571,Mỡ gà tây
+172352,"Hỗn hợp phết giống bơ thực vật có sữa chua, 70% chất béo, dạng thanh, có muối"
+167695,Sốt mayonnaise làm từ đậu phụ
+172336,Dầu canola (hạt cải)
+171412,Dầu dừa
+169867,Dầu ngô và canola
+171413,Dầu ô liu
+171015,Dầu cọ
+171410,Dầu đậu phộng (lạc)
+171016,Dầu mè (vừng)
+171426,Lecithin dầu đậu nành
+171017,"Dầu hướng dương (linoleic dưới 60%)"
+172370,"Dầu thực vật (đậu nành tinh luyện)"
+173568,"Shortening làm bánh kẹo (dừa và/hoặc hạt cọ, hydro hóa)"
+172332,"Shortening gia dụng (đậu nành hydro hóa và cọ)"
+167691,"Hỗn hợp dầu thực vật và bơ phết, giảm calo"
+174205,"Cua xanh (blue crab), hấp chín"
+174204,"Cua xanh (blue crab), sống"
+175180,"Tôm, nấu chín"
+175179,"Tôm, sống"
+174182,"Cá cơm châu Âu, sống"
+171948,"Cá vược sọc (striped bass), sống"
+171952,"Cá chép, sống"
+174187,"Cá trê (catfish) kênh, tẩm bột chiên"
+174186,"Cá trê (catfish) kênh hoang dã, sống"
+171955,"Cá tuyết Đại Tây Dương, sống"
+175178,"Cá tuyết Thái Bình Dương, nấu chín"
+173669,"Cá trích Thái Bình Dương, sống"
+174236,"Cá thu vua (king mackerel), nấu chín (nhiệt khô)"
+175122,"Cá thu vua (king mackerel), sống"
+171998,"Cá hồi Đại Tây Dương hoang dã, nấu chín (nhiệt khô)"
+173686,"Cá hồi Đại Tây Dương hoang dã, sống"
+175177,"Cá rô phi, nấu chín (nhiệt khô)"
+175176,"Cá rô phi, sống"
+175153,"Cá hồi vân (trout), sống"
+173707,"Cá ngừ vây xanh tươi, nấu chín (nhiệt khô)"
+173706,"Cá ngừ vây xanh tươi, sống"
+174214,"Nghêu (ngao), sống"
+174218,"Bạch tuộc, sống"
+174219,"Hàu Thái Bình Dương, sống"
+171982,"Mực, chiên"
+174223,"Mực, sống"
+171707,"Quả bơ Florida, sống"
+173944,Chuối
+171711,Việt quất
+171719,Anh đào ngọt
+173021,Quả sung
+173034,Bưởi trắng Florida
+173040,Nho muscadine
+173044,Ổi
+174687,Mít
+168153,Kiwi xanh
+167746,"Chanh vàng (lemon), bỏ vỏ"
+168155,Chanh (lime)
+169089,Nhãn
+169910,Xoài
+169093,Dưa casaba
+169918,Cam Florida
+169926,Đu đủ
+169928,Đào vàng
+169118,Lê
+169943,Hồng
+169124,"Dứa (thơm, khóm)"
+169949,Mận
+169134,Lựu
+168171,Roi (mận)
+167762,Dâu tây
+167765,Dưa hấu
+174288,Bột đậu gà (besan)
+174289,"Hummus (đậu gà nghiền), bán sẵn"
+172454,"Hummus (đậu gà nghiền), tự làm"
+174284,"Đậu lăng đỏ (hồng), sống"
+172420,"Đậu lăng, sống"
+174256,"Đậu xanh, hạt chín, sống"
+174259,"Đậu mungo (urad), hạt chín, sống"
+172443,Natto (đậu nành lên men)
+172471,"Bơ đậu phộng có omega-3, dạng mịn"
+169869,Bơ đậu phộng giảm natri
+174263,"Đậu phộng (lạc) Tây Ban Nha, sống"
+172432,"Đậu phộng (lạc) Valencia, sống"
+172428,"Đậu Hà Lan xanh tách đôi, hạt chín, sống"
+172436,"Đậu triều (đậu săng), hạt chín, sống"
+174273,"Bột đậu nành nguyên béo, sống"
+172445,"Bột đậu nành đã tách béo, sống"
+174278,Nước tương đậu nành (tamari)
+174277,Nước tương đậu nành và lúa mì (shoyu)
+169083,Chao (đậu phụ lên men)
+172441,"Đậu nành, hạt chín, rang khô"
+174270,"Đậu nành, hạt chín, sống"
+174272,Tempeh (đậu nành lên men)
+172467,"Tempeh (đậu nành lên men), nấu chín"
+172451,Đậu phụ chiên
+172475,"Đậu phụ cứng (làm với canxi sunfat)"
+170567,Hạnh nhân
+168592,"Hạnh nhân tẩm mật ong, rang"
+169421,"Hạt điều rang khô, có muối"
+170162,"Hạt điều, sống"
+170580,"Kem dừa (cốt dừa đặc), sống"
+170169,"Cơm dừa (cùi dừa), sống"
+170172,Nước cốt dừa (từ cùi dừa nạo và nước)
+170174,Nước dừa
+169424,"Hạt hồ đào (pecan) rang khô, có muối"
+169426,"Hạt dẻ cười rang khô, có muối"
+170184,"Hạt dẻ cười, sống"
+170594,"Óc chó rang khô, có muối"
+170187,Óc chó (walnut) Anh
+168591,"Hạt sen, sống"
+170557,"Nhân hạt bí rang, không muối"
+170188,"Hạt bí nguyên vỏ rang, không muối"
+169410,"Tahini (bơ mè), từ mè sống xay đá"
+170189,"Tahini (bơ mè), từ mè rang (loại phổ biến nhất)"
+170151,"Hạt mè (vừng) nguyên hạt, rang"
+170563,"Nhân hạt hướng dương rang khô, không muối"
+168382,"Thịt xông khói (bacon) cắt sẵn, ít natri, chưa chế biến"
+168383,"Thịt xông khói Canada, áp chảo"
+167869,"Thịt xông khói Canada, chưa chế biến"
+168376,"Sườn non heo (backribs), có xương, chỉ phần nạc, sống"
+169186,"Thịt heo bắp đùi (leg cap steak), không xương, cả nạc lẫn mỡ, sống"
+168370,"Thịt heo đùi (sirloin tip), không xương, cả nạc lẫn mỡ, hầm"
+168371,"Thịt heo đùi (sirloin tip), không xương, cả nạc lẫn mỡ, sống"
+169188,"Thịt heo vai (shoulder breast), không xương, cả nạc lẫn mỡ, nướng"
+169187,"Thịt heo vai (shoulder breast), không xương, cả nạc lẫn mỡ, sống"
+168369,"Thịt heo vai (petite tender), không xương, cả nạc lẫn mỡ, sống"
+168278,Thịt heo muối dạng dải ăn sáng (chưa nấu)
+167880,"Thịt heo muối vai (arm picnic), chỉ phần nạc, quay"
+168288,"Thịt heo muối vai (blade roll), cả nạc lẫn mỡ, chưa nấu"
+167812,"Thịt ba chỉ (ba rọi) heo tươi, sống"
+167903,"Thịt heo xay tươi, nấu chín"
+167818,"Thịt heo thăn lưng nguyên khối, cả nạc lẫn mỡ, sống"
+167843,"Thịt heo vai nguyên khối, cả nạc lẫn mỡ, sống"
+169193,"Thịt heo xay 96% nạc / 4% mỡ, nấu vụn"
+169190,"Thịt heo xay 96% nạc / 4% mỡ, sống"
+169189,"Thịt heo vai (petite tender), không xương, cả nạc lẫn mỡ, nướng"
+171515,"Ức gà cắt sợi tẩm bột (tenders), chưa nấu"
+171140,"Ức gà lọc da, không xương, chỉ thịt, hầm"
+171077,"Ức gà lọc da, không xương, chỉ thịt, sống"
+171445,"Ức gà quay nguyên con vị BBQ, chỉ thịt"
+171078,"Ức gà (gà thịt), chỉ thịt, chiên"
+171477,"Ức gà (gà thịt), chỉ thịt, nướng lò"
+171117,"Thịt gà xay, nấu vụn (áp chảo)"
+171116,"Thịt gà xay, sống"
+171458,"Tim gà, sống"
+171060,"Gan gà, sống"
+174467,"Gan vịt nuôi, sống"
+172409,"Thịt vịt nuôi (cả da), quay"
+172408,"Thịt vịt nuôi (cả da), sống"
+172411,"Thịt vịt nuôi, chỉ thịt, quay"
+172410,"Thịt vịt nuôi, chỉ thịt, sống"
+174469,"Ức vịt trời, chỉ thịt, sống"
+174468,"Thịt vịt trời (cả da), sống"
+171506,"Thịt gà tây xay, nấu chín"
+171505,"Thịt gà tây xay, sống"
+171484,"Tim gà tây, sống"
+171085,"Mề gà tây, sống"
+174516,"Ức gà tây (cắt bán lẻ), chỉ thịt, quay"
+174515,"Ức gà tây (cắt bán lẻ), chỉ thịt, sống"
+171496,"Ức gà tây nguyên khối, chỉ thịt, quay"
+171098,"Ức gà tây nguyên khối, chỉ thịt, sống"
+174531,Nước mắm (dùng liền)
+172232,Húng quế tươi
+173475,Bạc hà lục (spearmint) tươi
+169640,Mật ong
+168833,Đường nâu
+169655,Đường cát trắng
+168389,Măng tây
+168393,"Khổ qua (mướp đắng), quả"
+169210,Măng tre
+169961,"Đậu cove xanh (đậu que), sống"
+169145,Củ dền
+169967,"Bông cải xanh (súp lơ xanh), luộc, ráo nước, không muối"
+170379,Bông cải xanh (súp lơ xanh)
+170383,Cải bruxen (bắp cải tí hon)
+169979,Cải thảo
+169975,Bắp cải (cải bắp)
+170394,"Cà rốt luộc, ráo nước, không muối"
+170393,Cà rốt
+169985,Sắn (khoai mì)
+169986,Súp lơ trắng (bông cải trắng)
+169988,Cần tây
+169991,Cải cầu vồng (swiss chard)
+170402,"Su su (quả)"
+169997,Rau mùi (ngò rí)
+169998,Ngô (bắp) ngọt vàng
+169225,Dưa leo (dưa chuột) gọt vỏ
+169228,Cà tím
+169230,Tỏi
+169231,Gừng (củ)
+168414,Mướp (mướp hương)
+168575,Lá nho
+168421,Cải xoăn (kale)
+169246,"Tỏi tây (phần củ và gốc lá)"
+168573,Sả
+169249,Xà lách xanh (lá xanh)
+168431,Xà lách tím (lá đỏ)
+169250,Củ sen
+169957,Giá đỗ (giá đậu xanh)
+169382,Nấm kim châm
+169251,Nấm mỡ trắng
+169256,Cải bẹ xanh
+169260,Đậu bắp
+170000,Hành tây
+170005,"Hành lá (cả phần lá và củ)"
+170416,Rau mùi tây (parsley) tươi
+170419,Đậu Hà Lan xanh
+169394,Ớt chuối
+169395,Ớt serrano
+170108,Ớt chuông đỏ
+170438,"Khoai tây luộc cả vỏ, chỉ phần ruột, không muối"
+168448,Bí đỏ
+169276,Củ cải đỏ
+169277,Salsify (củ hàu thực vật)
+169282,Đậu nành xanh (edamame)
+168463,"Rau bina (cải bó xôi) luộc, ráo nước, không muối"
+168462,Rau bina (cải bó xôi)
+168472,Bí mùa đông (acorn squash)
+169300,Succotash (ngô và đậu lima)
+168484,"Khoai lang luộc, bỏ vỏ"
+170541,"Khoai lang luộc, bỏ vỏ, có muối"
+168482,"Khoai lang, sống"
+169308,Khoai môn (khoai sọ)
+170456,Cà chua xanh
+170502,Cà chua cam
+170457,Cà chua đỏ chín
+170069,Bí đao (bí xanh)
+169222,Đậu đũa
+170028,"Khoai tây (cả vỏ), sống"

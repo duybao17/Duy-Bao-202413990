@@ -203,3 +203,106 @@ class FoodViewTests(TestCase):
             Food.objects.create(name='dup', source='usda', external_id='1',
                                 kcal_100g=D('1'), protein_100g=D('1'), carb_100g=D('1'), fat_100g=D('1'))
 
+
+# ---- Vietnamese names and accent-insensitive search. Names below are ILLUSTRATIVE. ----
+from .services import text as txt
+
+
+class TextTests(SimpleTestCase):
+    def test_strip_accents(self):
+        self.assertEqual(txt.strip_accents('Ức gà'), 'uc ga')
+        self.assertEqual(txt.strip_accents('Đậu phộng (lạc)'), 'dau phong (lac)')
+        self.assertEqual(txt.strip_accents('Rau muống'), 'rau muong')
+
+    def test_search_words(self):
+        self.assertEqual(txt.search_words('  Ức   GÀ '), ['uc', 'ga'])
+        self.assertEqual(txt.search_words(''), [])
+
+    def test_search_key_is_word_delimited(self):
+        self.assertEqual(txt.search_key('Cơm trắng', '(Rice, white)'), ' com trang rice white ')
+
+    def test_short_words_match_whole_words_only(self):
+        key = txt.search_key('Bread, commercially prepared', 'Cơm')
+        self.assertIn(txt.needle('com'), key)             # the word 'com' (cơm)
+        self.assertNotIn(txt.needle('com'), txt.search_key('Bread, commercially prepared'))
+        self.assertIn(txt.needle('comm'), key)            # longer words match a prefix
+
+
+class CategoryTranslationTests(TestCase):
+    def test_every_category_in_data_is_translated(self):
+        import csv
+        from .services.categories import CATEGORY_VI
+        path = Path(__file__).resolve().parent.parent / 'data' / 'foods_sr_legacy.csv'
+        with open(path, encoding='utf-8', newline='') as f:
+            used = {r['category'] for r in csv.DictReader(f)}
+        self.assertEqual(used - set(CATEGORY_VI), set())
+
+    def test_unknown_category_falls_back_to_original(self):
+        from .services.categories import category_vi
+        self.assertEqual(category_vi('Pork Products'), 'Thịt heo')
+        self.assertEqual(category_vi('Something else'), 'Something else')
+
+    def test_dropdown_shows_vietnamese_but_filters_by_original(self):
+        self.client.force_login(get_user_model().objects.create_user('c'))
+        Food.objects.create(name='Pork (illustrative)', source='usda', external_id='5',
+                            category='Pork Products', kcal_100g=D('1'), protein_100g=D('1'),
+                            carb_100g=D('1'), fat_100g=D('1'))
+        r = self.client.get(reverse('food_list'), {'category': 'Pork Products'})
+        self.assertEqual(r.context['categories'], [('Pork Products', 'Thịt heo')])
+        self.assertEqual(r.context['total'], 1)
+        self.assertContains(r, 'Thịt heo')
+
+
+class VietnameseSearchTests(TestCase):
+    def setUp(self):
+        self.client.force_login(get_user_model().objects.create_user('v'))
+        base = dict(kcal_100g=D('1'), protein_100g=D('1'), carb_100g=D('1'), fat_100g=D('1'))
+        Food.objects.create(name='Chicken breast (illustrative)', name_vi='Ức gà (minh họa)',
+                            source='usda', external_id='1', **base)
+        Food.objects.create(name='Rice (illustrative)', name_vi='Cơm trắng (minh họa)',
+                            source='usda', external_id='2', **base)
+        Food.objects.create(name='No translation food', source='usda', external_id='3', **base)
+
+    def names(self, q):
+        r = self.client.get(reverse('food_list'), {'q': q})
+        return [f.display_name for f in r.context['page']]
+
+    def test_vietnamese_with_accents(self):
+        self.assertEqual(self.names('ức gà'), ['Ức gà (minh họa)'])
+
+    def test_vietnamese_without_accents(self):
+        self.assertEqual(self.names('uc ga'), ['Ức gà (minh họa)'])
+        self.assertEqual(self.names('com'), ['Cơm trắng (minh họa)'])
+
+    def test_english_still_works(self):
+        self.assertEqual(self.names('chicken'), ['Ức gà (minh họa)'])
+
+    def test_all_words_must_match(self):
+        self.assertEqual(self.names('uc com'), [])
+
+    def test_display_name_falls_back_to_original(self):
+        self.assertEqual(self.names('translation'), ['No translation food'])
+
+
+class SearchKeyRefreshTests(TestCase):
+    def test_update_or_create_refreshes_search_key(self):
+        base = dict(kcal_100g=D('1'), protein_100g=D('1'), carb_100g=D('1'), fat_100g=D('1'))
+        Food.objects.create(name='Old name', source='usda', external_id='7', **base)
+        Food.objects.update_or_create(source='usda', external_id='7',
+                                      defaults=dict(name='Old name', name_vi='Tên mới', **base))
+        self.assertIn(' ten moi ', Food.objects.get(external_id='7').search_key)
+
+
+class ImportNamesTests(TestCase):
+    def test_names_file_sets_vietnamese_name_and_search_key(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / 'f.csv').write_text(FOODS_CSV, encoding='utf-8')
+            (d / 'u.csv').write_text(UNITS_CSV, encoding='utf-8')
+            (d / 'n.csv').write_text('fdc_id,name_vi\n900001,Món mẫu A (minh họa)\n', encoding='utf-8')
+            call_command('import_foods', foods=str(d / 'f.csv'), units=str(d / 'u.csv'),
+                         names=str(d / 'n.csv'), stdout=open(d / 'o.txt', 'w'))
+        a = Food.objects.get(external_id='900001')
+        self.assertEqual(a.name_vi, 'Món mẫu A (minh họa)')
+        self.assertIn('mon mau a', a.search_key)
+        self.assertEqual(Food.objects.get(external_id='900002').name_vi, '')

@@ -2,8 +2,9 @@
 {% block content %}
 <a href="{% url 'food_list' %}" class="btn btn-ghost mb-3"><i class="bi bi-arrow-left me-1"></i>Danh sách</a>
 <section class="hero mb-4">
-  <h2>{{ food.name }}</h2>
-  <p class="mb-0">{{ food.category }} · {{ food.get_state_display }} · Nguồn: {{ food.get_source_display }}{% if food.external_id %} (mã FDC {{ food.external_id }}){% endif %}</p>
+  <h2>{{ food.display_name }}</h2>
+  {% if food.name_vi %}<p class="mb-1">{{ food.name }}</p>{% endif %}
+  <p class="mb-0">{{ food.category_display }} · {{ food.get_state_display }} · Nguồn: {{ food.get_source_display }}{% if food.external_id %} (mã FDC {{ food.external_id }}){% endif %}</p>
 </section>
 
 <div class="row g-3 mb-4">

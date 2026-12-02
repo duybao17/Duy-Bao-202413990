@@ -2,14 +2,14 @@
 {% block content %}
 <section class="hero mb-4">
   <h2>Thực phẩm</h2>
-  <p class="mb-3">Giá trị dinh dưỡng trên 100 g, lấy từ USDA FoodData Central (SR Legacy).</p>
+  <p class="mb-3">Giá trị dinh dưỡng trên 100 g, lấy từ USDA FoodData Central (SR Legacy). Tìm được cả có dấu lẫn không dấu.</p>
   <form method="get" class="card-soft p-3">
     <div class="row g-2">
-      <div class="col-md-5"><input class="form-control" name="q" value="{{ q }}" placeholder="Tìm theo tên (tiếng Anh), ví dụ: chicken, rice..."></div>
+      <div class="col-md-5"><input class="form-control" name="q" value="{{ q }}" placeholder="Tìm nguyên liệu, ví dụ: ức gà, cơm, trứng, rau muống..."></div>
       <div class="col-md-5">
         <select class="form-select" name="category">
           <option value="">Tất cả nhóm</option>
-          {% for c in categories %}<option value="{{ c }}" {% if c == category %}selected{% endif %}>{{ c }}</option>{% endfor %}
+          {% for value, label in categories %}<option value="{{ value }}" {% if value == category %}selected{% endif %}>{{ label }}</option>{% endfor %}
         </select>
       </div>
       <div class="col-md-2 d-grid"><button class="btn btn-brand"><i class="bi bi-search me-1"></i>Tìm</button></div>
@@ -27,8 +27,8 @@
       <tbody>
       {% for f in page %}
         <tr>
-          <td><a href="{% url 'food_detail' f.pk %}" class="fw-bold text-decoration-none" style="color: var(--ink)">{{ f.name }}</a>
-            <div class="note">{{ f.category }} · {{ f.get_state_display }}</div></td>
+          <td><a href="{% url 'food_detail' f.pk %}" class="fw-bold text-decoration-none" style="color: var(--ink)">{{ f.display_name }}</a>
+            <div class="note">{% if f.name_vi %}{{ f.name }} · {% endif %}{{ f.category_display }} · {{ f.get_state_display }}</div></td>
           <td class="text-end fw-bold">{{ f.kcal_100g|floatformat:0 }}</td>
           <td class="text-end">{{ f.protein_100g|floatformat:1 }}</td>
           <td class="text-end">{{ f.carb_100g|floatformat:1 }}</td>

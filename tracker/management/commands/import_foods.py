@@ -1,6 +1,6 @@
 """Load the trimmed USDA SR Legacy dataset (data/*.csv) into the database.
 
-    python manage.py import_foods [--foods PATH] [--units PATH]
+    python manage.py import_foods [--foods PATH] [--units PATH] [--names PATH]
 
 Safe to run again: foods are matched by (source='usda', external_id=fdc_id), so
 re-running updates rows instead of duplicating them. Reads local files only.
@@ -28,17 +28,25 @@ def dec(value):
 
 
 class Command(BaseCommand):
-    help = 'Import USDA SR Legacy foods and household units from the CSV files in data/.'
+    help = 'Import USDA SR Legacy foods, units and Vietnamese names from the CSV files in data/.'
 
     def add_arguments(self, parser):
         parser.add_argument('--foods', default=str(settings.BASE_DIR / 'data' / 'foods_sr_legacy.csv'))
         parser.add_argument('--units', default=str(settings.BASE_DIR / 'data' / 'food_units_sr_legacy.csv'))
+        parser.add_argument('--names', default=str(settings.BASE_DIR / 'data' / 'food_names_vi.csv'),
+                            help='Vietnamese names (fdc_id,name_vi); skipped if the file is missing.')
 
     def handle(self, *args, **opts):
         foods_path, units_path = Path(opts['foods']), Path(opts['units'])
         for p in (foods_path, units_path):
             if not p.exists():
                 raise CommandError(f'File not found: {p}')
+
+        names = {}
+        names_path = Path(opts['names'])
+        if names_path.exists():
+            with open(names_path, encoding='utf-8', newline='') as f:
+                names = {r['fdc_id']: r['name_vi'].strip() for r in csv.DictReader(f)}
 
         created = updated = 0
         with transaction.atomic():
@@ -50,6 +58,7 @@ class Command(BaseCommand):
                         defaults=dict(
                             created_by=None,
                             name=r['description'],
+                            name_vi=names.get(r['fdc_id'], ''),
                             category=r['category'],
                             state=r['state'] or 'other',
                             kcal_100g=dec(r['kcal']),

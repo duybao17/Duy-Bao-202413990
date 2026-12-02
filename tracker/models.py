@@ -1,6 +1,8 @@
 from django.conf import settings
 from django.db import models
 
+from .services import categories, text
+
 
 class BodyProfile(models.Model):
     SEX_CHOICES = [('M', 'Nam'), ('F', 'Nữ')]
@@ -48,7 +50,10 @@ class Food(models.Model):
     )
     source = models.CharField(max_length=6, choices=SOURCE_CHOICES, default='manual')
     external_id = models.CharField(max_length=20, null=True, blank=True)  # e.g. USDA fdc_id
-    name = models.CharField('Tên', max_length=255)
+    name = models.CharField('Tên (gốc)', max_length=255)
+    name_vi = models.CharField('Tên tiếng Việt', max_length=255, blank=True)
+    # name + name_vi without accents, lower-case; filled by save() and used for search.
+    search_key = models.CharField(max_length=520, blank=True, editable=False)
     category = models.CharField('Nhóm', max_length=100, blank=True)
     state = models.CharField('Trạng thái', max_length=6, choices=STATE_CHOICES, default='other')
     kcal_100g = models.DecimalField(max_digits=8, decimal_places=2)
@@ -67,7 +72,23 @@ class Food(models.Model):
         ]
 
     def __str__(self):
-        return self.name
+        return self.display_name
+
+    @property
+    def category_display(self):
+        return categories.category_vi(self.category)
+
+    @property
+    def display_name(self):
+        """Vietnamese name when available, otherwise the original name."""
+        return self.name_vi or self.name
+
+    def save(self, *args, **kwargs):
+        self.search_key = text.search_key(self.name_vi, self.name)
+        # update_or_create() saves only the fields it was given; always include ours.
+        if kwargs.get('update_fields') is not None:
+            kwargs['update_fields'] = {*kwargs['update_fields'], 'search_key'}
+        super().save(*args, **kwargs)
 
 
 class FoodUnit(models.Model):
