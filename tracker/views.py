@@ -38,6 +38,10 @@ def dashboard(request):
         'protein': nutrition.round1(t.protein_g),
         'fat': nutrition.round1(t.fat_g),
         'carb': nutrition.round1(t.carb_g),
+        # share of target kcal (4 kcal/g protein and carb, 9 kcal/g fat)
+        'protein_pct': round(t.protein_g * 4 / t.kcal * 100),
+        'carb_pct': round(t.carb_g * 4 / t.kcal * 100),
+        'fat_pct': round(t.fat_g * 9 / t.kcal * 100),
         'assumptions': {
             'protein_per_kg': nutrition.DEFAULT_PROTEIN_PER_KG,
             'fat_pct': int(nutrition.DEFAULT_FAT_SHARE * 100),

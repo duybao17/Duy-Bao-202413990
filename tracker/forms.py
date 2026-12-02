@@ -12,6 +12,12 @@ class BodyProfileForm(forms.ModelForm):
         fields = ['sex', 'birth_date', 'height_cm', 'weight_kg', 'activity_level', 'goal']
         widgets = {'birth_date': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d')}
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            css = 'form-select' if isinstance(field.widget, forms.Select) else 'form-control'
+            field.widget.attrs['class'] = css
+
     def clean_birth_date(self):
         value = self.cleaned_data['birth_date']
         age = (date.today() - value).days // 365

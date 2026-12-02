@@ -1,8 +1,24 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Hồ sơ cơ thể</h2>
-<form method="post">{% csrf_token %}
-  {{ form.as_div }}
-  <button class="btn btn-success">Lưu</button>
+<section class="hero mb-4">
+  <h2>Hồ sơ cơ thể</h2>
+  <p class="mb-0">Nhập thông tin để tính BMR, TDEE và mục tiêu dinh dưỡng của bạn.</p>
+</section>
+
+<form method="post" class="card-soft p-4">
+  {% csrf_token %}
+  <div class="row g-3">
+    {% for field in form %}
+      <div class="col-md-6">
+        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for e in field.errors %}<div class="field-error"><i class="bi bi-exclamation-circle me-1"></i>{{ e }}</div>{% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+  <div class="mt-4 d-flex gap-2">
+    <button class="btn btn-brand"><i class="bi bi-check2-circle me-1"></i>Lưu hồ sơ</button>
+    <a href="{% url 'dashboard' %}" class="btn btn-ghost">Hủy</a>
+  </div>
 </form>
 {% endblock %}
