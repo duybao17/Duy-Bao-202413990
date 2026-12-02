@@ -1,5 +1,7 @@
 # Nutrition & Recovery Tracker
 
+<sub>Website hệ thống: [http://nutrition-recovery-baodd-bk.test:8000/](http://nutrition-recovery-baodd-bk.test:8000/) (chạy trên máy cục bộ)</sub>
+
 Website quản lý dinh dưỡng và hồi phục cho người tập luyện (mục tiêu tăng cơ / giảm mỡ), ưu tiên món ăn Việt Nam.
 
 ## 1. Mục tiêu
