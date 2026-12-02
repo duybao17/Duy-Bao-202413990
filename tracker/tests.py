@@ -97,3 +97,109 @@ class ViewTests(TestCase):
         r = self.client.post(reverse('profile'), {**self.PROFILE, 'height_cm': '50'})
         self.assertEqual(r.status_code, 200)
         self.assertFalse(BodyProfile.objects.exists())
+
+
+# ---- M2: foods and import. Sample rows below are ILLUSTRATIVE, not USDA data. ----
+import tempfile
+from pathlib import Path
+
+from django.core.management import call_command
+from django.core.management.base import CommandError
+
+from .models import Food, FoodUnit
+
+FOODS_CSV = (
+    'fdc_id,ndb_number,description,category,state,kcal,protein_g,carb_g,fat_g,fiber_g,sugar_g,sodium_mg\n'
+    '900001,1,Sample food A (illustrative),Group X,raw,100,10.5,20,5,,,\n'
+    '900002,2,Sample food B (illustrative),Group Y,cooked,200,1,2.25,3,1.5,0.5,40\n'
+)
+UNITS_CSV = (
+    'fdc_id,unit_name,grams_per_unit\n'
+    '900001,cup,120.00\n'
+    '900001,slice,30.50\n'
+    '900002,piece,50.00\n'
+    '999999,orphan,10.00\n'
+)
+
+
+class ImportFoodsTests(TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        d = Path(self.tmp.name)
+        (d / 'foods.csv').write_text(FOODS_CSV, encoding='utf-8')
+        (d / 'units.csv').write_text(UNITS_CSV, encoding='utf-8')
+        self.args = {'foods': str(d / 'foods.csv'), 'units': str(d / 'units.csv')}
+
+    def run_import(self):
+        call_command('import_foods', stdout=open(Path(self.tmp.name) / 'out.txt', 'w'), **self.args)
+
+    def test_imports_foods_and_units(self):
+        self.run_import()
+        self.assertEqual(Food.objects.count(), 2)
+        a = Food.objects.get(external_id='900001')
+        self.assertEqual((a.source, a.created_by), ('usda', None))
+        self.assertEqual(a.kcal_100g, D('100'))
+        self.assertEqual(a.protein_100g, D('10.5'))
+        self.assertEqual(a.state, 'raw')
+        self.assertEqual(FoodUnit.objects.filter(food=a).count(), 2)
+        self.assertEqual(FoodUnit.objects.get(food=a, name='slice').grams, D('30.50'))
+
+    def test_missing_optional_values_stay_empty_not_zero(self):
+        self.run_import()
+        a = Food.objects.get(external_id='900001')
+        self.assertIsNone(a.fiber_100g)
+        self.assertIsNone(a.sodium_mg_100g)
+        self.assertEqual(Food.objects.get(external_id='900002').fiber_100g, D('1.5'))
+
+    def test_orphan_unit_ignored(self):
+        self.run_import()
+        self.assertFalse(FoodUnit.objects.filter(name='orphan').exists())
+
+    def test_rerun_does_not_duplicate(self):
+        self.run_import()
+        self.run_import()
+        self.assertEqual(Food.objects.count(), 2)
+        self.assertEqual(FoodUnit.objects.count(), 3)
+
+    def test_missing_file_errors(self):
+        with self.assertRaises(CommandError):
+            call_command('import_foods', foods='nope.csv', units='nope2.csv')
+
+
+class FoodViewTests(TestCase):
+    def setUp(self):
+        U = get_user_model()
+        self.me, self.other = U.objects.create_user('me'), U.objects.create_user('other')
+        self.client.force_login(self.me)
+        base = dict(kcal_100g=D('100'), protein_100g=D('1'), carb_100g=D('1'), fat_100g=D('1'))
+        self.shared = Food.objects.create(name='Shared apple (illustrative)', source='usda',
+                                          external_id='1', category='Fruit', **base)
+        self.mine = Food.objects.create(name='My own dish', created_by=self.me, **base)
+        self.theirs = Food.objects.create(name='Their secret dish', created_by=self.other, **base)
+
+    def test_list_shows_shared_and_own_only(self):
+        names = [f.name for f in self.client.get(reverse('food_list')).context['page']]
+        self.assertIn('Shared apple (illustrative)', names)
+        self.assertIn('My own dish', names)
+        self.assertNotIn('Their secret dish', names)
+
+    def test_search(self):
+        r = self.client.get(reverse('food_list'), {'q': 'apple'})
+        self.assertEqual([f.name for f in r.context['page']], ['Shared apple (illustrative)'])
+
+    def test_category_filter(self):
+        r = self.client.get(reverse('food_list'), {'category': 'Fruit'})
+        self.assertEqual(r.context['total'], 1)
+
+    def test_detail_and_isolation(self):
+        self.assertEqual(self.client.get(reverse('food_detail', args=[self.shared.pk])).status_code, 200)
+        self.assertEqual(self.client.get(reverse('food_detail', args=[self.mine.pk])).status_code, 200)
+        self.assertEqual(self.client.get(reverse('food_detail', args=[self.theirs.pk])).status_code, 404)
+
+    def test_unique_source_external(self):
+        from django.db import IntegrityError, transaction
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Food.objects.create(name='dup', source='usda', external_id='1',
+                                kcal_100g=D('1'), protein_100g=D('1'), carb_100g=D('1'), fat_100g=D('1'))
+

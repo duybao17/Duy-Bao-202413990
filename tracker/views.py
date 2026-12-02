@@ -1,10 +1,12 @@
 from datetime import date
 
 from django.contrib import messages
-from django.shortcuts import redirect, render
+from django.core.paginator import Paginator
+from django.db.models import Q
+from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import BodyProfileForm
-from .models import BodyProfile
+from .models import BodyProfile, Food
 from .services import nutrition
 
 
@@ -49,3 +51,30 @@ def dashboard(request):
         },
     }
     return render(request, 'tracker/dashboard.html', context)
+
+
+def visible_foods(user):
+    """Shared foods plus the user's own foods; never other users' foods."""
+    return Food.objects.filter(Q(created_by__isnull=True) | Q(created_by=user))
+
+
+def food_list(request):
+    qs = visible_foods(request.user)
+    q = request.GET.get('q', '').strip()
+    category = request.GET.get('category', '').strip()
+    if q:
+        qs = qs.filter(name__icontains=q)
+    if category:
+        qs = qs.filter(category=category)
+    page = Paginator(qs, 25).get_page(request.GET.get('page'))
+    categories = (visible_foods(request.user).exclude(category='')
+                  .order_by('category').values_list('category', flat=True).distinct())
+    return render(request, 'tracker/food_list.html', {
+        'page': page, 'q': q, 'category': category, 'categories': categories,
+        'total': qs.count(),
+    })
+
+
+def food_detail(request, pk):
+    food = get_object_or_404(visible_foods(request.user), pk=pk)
+    return render(request, 'tracker/food_detail.html', {'food': food, 'units': food.units.all()})

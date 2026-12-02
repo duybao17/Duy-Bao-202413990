@@ -30,3 +30,55 @@ class BodyProfile(models.Model):
 
     def __str__(self):
         return f'Hồ sơ của {self.user}'
+
+
+class Food(models.Model):
+    """A food with nutrition values per 100 g.
+
+    created_by empty = shared read-only food (e.g. imported from USDA);
+    set = a food created by that user.
+    """
+
+    SOURCE_CHOICES = [('usda', 'USDA'), ('off', 'Open Food Facts'), ('manual', 'Tự tạo')]
+    STATE_CHOICES = [('raw', 'Sống'), ('cooked', 'Chín'), ('other', 'Khác')]
+
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.CASCADE,
+        related_name='foods',
+    )
+    source = models.CharField(max_length=6, choices=SOURCE_CHOICES, default='manual')
+    external_id = models.CharField(max_length=20, null=True, blank=True)  # e.g. USDA fdc_id
+    name = models.CharField('Tên', max_length=255)
+    category = models.CharField('Nhóm', max_length=100, blank=True)
+    state = models.CharField('Trạng thái', max_length=6, choices=STATE_CHOICES, default='other')
+    kcal_100g = models.DecimalField(max_digits=8, decimal_places=2)
+    protein_100g = models.DecimalField(max_digits=8, decimal_places=2)
+    carb_100g = models.DecimalField(max_digits=8, decimal_places=2)
+    fat_100g = models.DecimalField(max_digits=8, decimal_places=2)
+    # Optional: left empty when the source has no value (never filled with 0).
+    fiber_100g = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
+    sugar_100g = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
+    sodium_mg_100g = models.DecimalField(max_digits=9, decimal_places=2, null=True, blank=True)
+
+    class Meta:
+        ordering = ['name']
+        constraints = [
+            models.UniqueConstraint(fields=['source', 'external_id'], name='uniq_food_source_external'),
+        ]
+
+    def __str__(self):
+        return self.name
+
+
+class FoodUnit(models.Model):
+    """A household unit of a food, e.g. '1 cup, chopped' = 128 g."""
+
+    food = models.ForeignKey(Food, on_delete=models.CASCADE, related_name='units')
+    name = models.CharField(max_length=150)
+    grams = models.DecimalField('Gram mỗi đơn vị', max_digits=8, decimal_places=2)
+
+    class Meta:
+        ordering = ['food', 'name']
+
+    def __str__(self):
+        return f'{self.name} ({self.grams} g)'
