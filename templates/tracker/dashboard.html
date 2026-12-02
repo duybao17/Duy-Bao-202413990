@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Mục tiêu dinh dưỡng mỗi ngày</h2>
+<p class="text-muted">{{ body.get_sex_display }}, {{ age }} tuổi, {{ body.height_cm }} cm, {{ body.weight_kg }} kg, mục tiêu: {{ body.get_goal_display }}.</p>
+<div class="row g-3 mb-3">
+  <div class="col-6"><div class="card"><div class="card-body"><div class="text-muted">BMR</div><div class="fs-4">{{ bmr }} kcal</div></div></div></div>
+  <div class="col-6"><div class="card"><div class="card-body"><div class="text-muted">TDEE</div><div class="fs-4">{{ tdee }} kcal</div></div></div></div>
+</div>
+<div class="card border-success mb-3"><div class="card-body">
+  <div class="text-muted">Kcal mục tiêu</div>
+  <div class="display-6">{{ kcal }} kcal</div>
+  <hr>
+  <div class="row text-center">
+    <div class="col"><div class="text-muted">Protein</div><b>{{ protein }} g</b></div>
+    <div class="col"><div class="text-muted">Carb</div><b>{{ carb }} g</b></div>
+    <div class="col"><div class="text-muted">Fat</div><b>{{ fat }} g</b></div>
+  </div>
+</div></div>
+<p class="small text-muted">Giả định của dự án (không phải lời khuyên y tế): protein {{ assumptions.protein_per_kg }} g/kg, fat {{ assumptions.fat_pct }}% kcal, điều chỉnh kcal {{ assumptions.adjust }} so với TDEE, không thấp hơn BMR.</p>
+<a href="{% url 'profile' %}" class="btn btn-outline-success">Sửa hồ sơ</a>
+{% endblock %}
