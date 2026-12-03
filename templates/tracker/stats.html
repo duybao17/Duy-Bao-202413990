@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% load meal_extras %}
+{% block title %}Thống kê{% endblock %}
+{% block content %}
+<section class="hero mb-4">
+  <h2>Thống kê dinh dưỡng</h2>
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div class="btn-group" role="group" aria-label="Chế độ xem">
+      <a class="btn {% if mode == 'day' %}btn-brand{% else %}btn-ghost{% endif %}" href="{{ day_url }}">Ngày</a>
+      <a class="btn {% if mode == 'week' %}btn-brand{% else %}btn-ghost{% endif %}" href="{{ week_url }}">Tuần</a>
+    </div>
+  </div>
+</section>
+
+<div class="card-soft p-3 mb-4 d-flex align-items-center justify-content-between gap-2">
+  <a class="btn btn-ghost" href="{{ prev_url }}" title="{% if mode == 'week' %}Tuần trước{% else %}Hôm trước{% endif %}"><i class="bi bi-chevron-left"></i></a>
+  <form method="get" class="d-flex align-items-center gap-2">
+    <input type="hidden" name="mode" value="{{ mode }}">
+    <input type="date" class="form-control" name="date" value="{{ day|date:'Y-m-d' }}" onchange="this.form.submit()">
+    {% if mode == 'week' %}<span class="note">Tuần {{ start|date:'d/m' }} – {{ end|date:'d/m/Y' }}</span>{% endif %}
+    {% if day != today %}<a class="btn btn-ghost" href="{{ now_url }}">Hôm nay</a>{% endif %}
+  </form>
+  <a class="btn btn-ghost" href="{{ next_url }}" title="{% if mode == 'week' %}Tuần sau{% else %}Hôm sau{% endif %}"><i class="bi bi-chevron-right"></i></a>
+</div>
+
+{% if not has_profile %}
+<div class="card-soft p-3 mb-4"><span class="note">Chưa có hồ sơ nên chưa so được với mục tiêu, chỉ hiển thị số đã ăn. <a href="{% url 'profile' %}">Tạo hồ sơ</a></span></div>
+{% endif %}
+
+{% if mode == 'day' %}
+  <div class="card-soft p-4 mb-4">
+    <div class="d-flex align-items-center gap-2 text-muted fw-bold mb-3"><i class="bi bi-fire" style="color: var(--orange)"></i> Tổng ngày {{ day|date:'d/m/Y' }}
+      {% if not stat.logged %}<span class="note">· chưa ghi bữa ăn</span>{% endif %}</div>
+    <div class="row text-center g-2 mb-3">
+      <div class="col-3"><div class="fw-bold fs-4" style="color: var(--orange)">{{ stat.kcal|round1 }}</div><div class="note">kcal{% if targets %} / {{ targets.kcal|round1 }}{% endif %}</div>{% if pcts %}<div class="note fw-bold">{{ pcts.kcal }}%</div>{% endif %}</div>
+      <div class="col-3"><div class="fw-bold fs-4" style="color:#1fae5c">{{ stat.protein|round1 }}</div><div class="note">Protein (g){% if targets %} / {{ targets.protein_g|round1 }}{% endif %}</div>{% if pcts %}<div class="note fw-bold">{{ pcts.protein }}%</div>{% endif %}</div>
+      <div class="col-3"><div class="fw-bold fs-4" style="color:#0aa7b6">{{ stat.carb|round1 }}</div><div class="note">Carb (g){% if targets %} / {{ targets.carb_g|round1 }}{% endif %}</div>{% if pcts %}<div class="note fw-bold">{{ pcts.carb }}%</div>{% endif %}</div>
+      <div class="col-3"><div class="fw-bold fs-4" style="color: var(--purple)">{{ stat.fat|round1 }}</div><div class="note">Fat (g){% if targets %} / {{ targets.fat_g|round1 }}{% endif %}</div>{% if pcts %}<div class="note fw-bold">{{ pcts.fat }}%</div>{% endif %}</div>
+    </div>
+  </div>
+  <div class="card-soft p-4 mb-4">
+    <div class="fw-bold mb-2">Cơ cấu năng lượng từ macro</div>
+    {% if stat.logged %}
+    <div class="mx-auto" style="max-width: 280px;"><canvas id="macroPie"></canvas></div>
+    <div class="legend justify-content-center mt-3">
+      <span><span class="dot bg-protein"></span>Protein {{ shares.protein }}%</span>
+      <span><span class="dot bg-carb"></span>Carb {{ shares.carb }}%</span>
+      <span><span class="dot bg-fat"></span>Fat {{ shares.fat }}%</span>
+    </div>
+    <p class="note text-center mt-2 mb-0">Quy đổi 4 kcal/g protein, 4 kcal/g carb, 9 kcal/g fat; tỷ lệ tính trên tổng năng lượng của ba macro.</p>
+    {% else %}<p class="note mb-0">Chưa có dữ liệu để vẽ biểu đồ. <a href="{% url 'meal_day' %}?date={{ day|date:'Y-m-d' }}">Ghi bữa ăn</a></p>{% endif %}
+  </div>
+{% else %}
+  <div class="card-soft p-4 mb-4">
+    <div class="fw-bold mb-2">Kcal theo ngày{% if targets %} <span class="note">(đường cam đứt: mục tiêu {{ targets.kcal|round1 }} kcal)</span>{% endif %}</div>
+    <canvas id="kcalChart" height="130"></canvas>
+  </div>
+  <div class="card-soft p-4 mb-4">
+    <div class="fw-bold mb-2">Macro theo ngày (g)</div>
+    <canvas id="macroChart" height="130"></canvas>
+  </div>
+  <div class="card-soft p-4 mb-4">
+    <div class="fw-bold mb-2">Số liệu từng ngày</div>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead><tr class="text-muted small"><th>Ngày</th><th class="text-end">kcal</th><th class="text-end" style="color:#1fae5c">P (g)</th><th class="text-end" style="color:#0aa7b6">C (g)</th><th class="text-end" style="color:var(--purple)">F (g)</th>{% if has_profile %}<th class="text-end">% kcal</th>{% endif %}</tr></thead>
+        <tbody>
+        {% for r in rows %}
+          <tr {% if not r.s.logged %}class="text-muted"{% endif %}>
+            <td><a href="{% url 'meal_day' %}?date={{ r.s.day|date:'Y-m-d' }}">{{ r.s.day|date:'D d/m' }}</a></td>
+            {% if r.s.logged %}
+            <td class="text-end fw-bold">{{ r.s.kcal|round1 }}</td><td class="text-end">{{ r.s.protein|round1 }}</td><td class="text-end">{{ r.s.carb|round1 }}</td><td class="text-end">{{ r.s.fat|round1 }}</td>
+            {% if has_profile %}<td class="text-end">{{ r.pcts.kcal }}%</td>{% endif %}
+            {% else %}<td colspan="{% if has_profile %}5{% else %}4{% endif %}" class="text-end note">chưa ghi</td>{% endif %}
+          </tr>
+        {% endfor %}
+        {% if avg %}
+          <tr class="fw-bold"><td>Trung bình/ngày</td><td class="text-end">{{ avg.kcal|round1 }}</td><td class="text-end">{{ avg.protein|round1 }}</td><td class="text-end">{{ avg.carb|round1 }}</td><td class="text-end">{{ avg.fat|round1 }}</td>{% if has_profile %}<td class="text-end">{{ avg_pcts.kcal }}%</td>{% endif %}</tr>
+        {% endif %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note mt-3 mb-0">Trung bình chỉ chia cho số ngày đã ghi bữa ăn ({{ logged_days }}/7 ngày), ngày "chưa ghi" không được tính là 0.
+      {% if avg_shares %}Năng lượng macro trung bình: protein {{ avg_shares.protein }}%, carb {{ avg_shares.carb }}%, fat {{ avg_shares.fat }}%.{% endif %}</p>
+  </div>
+{% endif %}
+{% if has_profile %}<p class="note">Mục tiêu tính theo hồ sơ hiện tại (không lưu theo từng ngày), nên đổi hồ sơ sẽ đổi cách so sánh cho cả ngày cũ.</p>{% endif %}
+
+{{ chart|json_script:"chart-data" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+  if (typeof Chart === 'undefined') return;
+  var d = JSON.parse(document.getElementById('chart-data').textContent);
+  var C = {orange: '#ff6b35', protein: '#3ecf7a', carb: '#1ec8d8', fat: '#b06ad8'};
+  Chart.defaults.font.family = "'Manrope', system-ui, sans-serif";
+  Chart.defaults.font.weight = '600';
+  var pie = document.getElementById('macroPie');
+  if (pie) {
+    new Chart(pie, {type: 'doughnut',
+      data: {labels: ['Protein (g)', 'Carb (g)', 'Fat (g)'],
+             datasets: [{data: d.macro, backgroundColor: [C.protein, C.carb, C.fat], borderWidth: 0}]},
+      options: {cutout: '62%', plugins: {legend: {display: false}}}});
+  }
+  var k = document.getElementById('kcalChart');
+  if (k) {
+    var sets = [{type: 'bar', label: 'Kcal', data: d.kcal, backgroundColor: C.orange, borderRadius: 8}];
+    if (d.target !== null) {
+      sets.push({type: 'line', label: 'Mục tiêu', data: d.labels.map(function () { return d.target; }),
+                 borderColor: '#5b3a24', borderDash: [6, 4], pointRadius: 0, borderWidth: 2});
+    }
+    new Chart(k, {data: {labels: d.labels, datasets: sets},
+      options: {scales: {y: {beginAtZero: true, title: {display: true, text: 'kcal'}}},
+                plugins: {legend: {display: false}}}});
+  }
+  var m = document.getElementById('macroChart');
+  if (m) {
+    new Chart(m, {type: 'bar',
+      data: {labels: d.labels, datasets: [
+        {label: 'Protein', data: d.protein, backgroundColor: C.protein},
+        {label: 'Carb', data: d.carb, backgroundColor: C.carb},
+        {label: 'Fat', data: d.fat, backgroundColor: C.fat}]},
+      options: {scales: {x: {stacked: true}, y: {stacked: true, beginAtZero: true, title: {display: true, text: 'gram'}}}}});
+  }
+})();
+</script>
+{% endblock %}
