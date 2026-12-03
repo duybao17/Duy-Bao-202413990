@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load meal_extras %}
+{% block title %}Nhật ký ăn uống{% endblock %}
+{% block content %}
+<section class="hero mb-4">
+  <h2>Nhật ký ăn uống</h2>
+  <div class="card-soft p-3 d-flex align-items-center justify-content-between gap-2">
+    <a class="btn btn-ghost" href="?date={{ prev_day|date:'Y-m-d' }}" title="Hôm trước"><i class="bi bi-chevron-left"></i></a>
+    <form method="get" class="d-flex align-items-center gap-2">
+      <input type="date" class="form-control" name="date" value="{{ day|date:'Y-m-d' }}" onchange="this.form.submit()">
+      {% if not is_today %}<a class="btn btn-ghost" href="{% url 'meal_day' %}">Hôm nay</a>{% endif %}
+    </form>
+    <a class="btn btn-ghost" href="?date={{ next_day|date:'Y-m-d' }}" title="Hôm sau"><i class="bi bi-chevron-right"></i></a>
+  </div>
+</section>
+
+<div class="card-soft p-4 mb-4">
+  <div class="d-flex align-items-center gap-2 text-muted fw-bold mb-2"><i class="bi bi-fire" style="color: var(--orange)"></i> Tổng cả ngày</div>
+  {% if has_profile %}
+    {% for b in bars %}
+    <div class="macro-row {% if forloop.last %}mb-0{% endif %}">
+      <div class="macro-head"><span>{{ b.label }}</span>
+        <span>{{ b.value }} / {{ b.target }} {% if b.label == 'Kcal' %}kcal{% else %}g{% endif %} · <span {% if b.over %}style="color:#c0392b"{% endif %}>{{ b.pct }}%</span></span></div>
+      <div class="macro-bar"><div class="{{ b.cls }}" style="width: {{ b.bar }}%{% if b.cls == 'bg-orange' %}; background: var(--orange){% endif %}"></div></div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="row text-center g-2">
+      <div class="col-3"><div class="fw-bold fs-4">{{ total.kcal|round1 }}</div><div class="note">kcal</div></div>
+      <div class="col-3"><div class="fw-bold fs-4">{{ total.protein|round1 }}</div><div class="note">Protein (g)</div></div>
+      <div class="col-3"><div class="fw-bold fs-4">{{ total.carb|round1 }}</div><div class="note">Carb (g)</div></div>
+      <div class="col-3"><div class="fw-bold fs-4">{{ total.fat|round1 }}</div><div class="note">Fat (g)</div></div>
+    </div>
+    <p class="note mt-3 mb-0">Chưa có hồ sơ nên chưa so được với mục tiêu. <a href="{% url 'profile' %}">Tạo hồ sơ</a></p>
+  {% endif %}
+  {% if total.partial %}<p class="note mt-3 mb-0">Chất xơ, đường, natri chỉ cộng các món có dữ liệu; xem từng dòng.</p>{% endif %}
+</div>
+
+{% for r in rows %}
+<div class="card-soft p-3 mb-3">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <div class="fw-bold fs-5">{{ r.label }}</div>
+    <div class="d-flex align-items-center gap-3">
+      <span class="fw-bold">{{ r.total.kcal|round1 }} kcal</span>
+      <a class="btn btn-brand btn-sm" href="{% url 'meal_add_search' %}?date={{ day|date:'Y-m-d' }}&meal={{ r.key }}"><i class="bi bi-plus-lg me-1"></i>Thêm món</a>
+    </div>
+  </div>
+  {% if r.lines %}
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr class="text-muted small"><th>Món</th><th class="text-end">kcal</th><th class="text-end" style="color:#1fae5c">P</th><th class="text-end" style="color:#0aa7b6">C</th><th class="text-end" style="color:var(--purple)">F</th><th></th></tr></thead>
+      <tbody>
+      {% for item, n in r.lines %}
+        <tr>
+          <td><span class="fw-bold">{{ item.food_name }}</span>
+            <div class="note">{{ item.quantity|floatformat:"-2" }} {{ item.unit_name }}{% if item.unit_name != 'g' %} · {{ item.grams|floatformat:"-1" }} g{% endif %}
+              {% if n.fiber is not None %} · xơ {{ n.fiber|round1 }} g{% endif %}{% if n.sugar is not None %} · đường {{ n.sugar|round1 }} g{% endif %}{% if n.sodium_mg is not None %} · natri {{ n.sodium_mg|round1 }} mg{% endif %}
+              {% if n.partial %} · <i>thiếu dữ liệu: {% for p in n.partial %}{% if p == 'fiber' %}xơ{% elif p == 'sugar' %}đường{% else %}natri{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</i>{% endif %}</div></td>
+          <td class="text-end fw-bold">{{ n.kcal|round1 }}</td>
+          <td class="text-end">{{ n.protein|round1 }}</td>
+          <td class="text-end">{{ n.carb|round1 }}</td>
+          <td class="text-end">{{ n.fat|round1 }}</td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-ghost" href="{% url 'meal_item_edit' item.pk %}" title="Sửa"><i class="bi bi-pencil"></i></a>
+            <form method="post" action="{% url 'meal_item_delete' item.pk %}" class="d-inline" onsubmit="return confirm('Xóa dòng này?');">{% csrf_token %}
+              <button class="btn btn-sm btn-ghost" title="Xóa"><i class="bi bi-trash"></i></button></form>
+          </td>
+        </tr>
+      {% endfor %}
+      <tr class="fw-bold"><td>Tổng {{ r.label|lower }}</td><td class="text-end">{{ r.total.kcal|round1 }}</td><td class="text-end">{{ r.total.protein|round1 }}</td><td class="text-end">{{ r.total.carb|round1 }}</td><td class="text-end">{{ r.total.fat|round1 }}</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="note mb-0">Chưa có món nào.</p>{% endif %}
+</div>
+{% endfor %}
+{% endblock %}

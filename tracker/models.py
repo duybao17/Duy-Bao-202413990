@@ -103,3 +103,60 @@ class FoodUnit(models.Model):
 
     def __str__(self):
         return f'{self.name} ({self.grams} g)'
+
+
+class MealLog(models.Model):
+    """One meal (breakfast, lunch, ...) of one user on one day."""
+
+    MEAL_TYPES = [
+        ('breakfast', 'Bữa sáng'),
+        ('lunch', 'Bữa trưa'),
+        ('dinner', 'Bữa tối'),
+        ('snack', 'Bữa phụ'),
+    ]
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='meal_logs'
+    )
+    date = models.DateField('Ngày')
+    meal_type = models.CharField('Bữa', max_length=9, choices=MEAL_TYPES)
+
+    class Meta:
+        ordering = ['date', 'id']
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'date', 'meal_type'], name='uniq_meal_user_date_type'),
+        ]
+
+    def __str__(self):
+        return f'{self.get_meal_type_display()} {self.date}'
+
+
+class MealLogItem(models.Model):
+    """One food line of a meal.
+
+    The nutrition columns are a SNAPSHOT taken when the line is saved, so editing
+    or deleting the Food later does not change the history. Optional values
+    (fiber, sugar, sodium) stay empty when the food had none; they are never 0.
+    """
+
+    meal = models.ForeignKey(MealLog, on_delete=models.CASCADE, related_name='items')
+    food = models.ForeignKey(Food, null=True, blank=True, on_delete=models.SET_NULL, related_name='+')
+    food_name = models.CharField('Tên món (bản chụp)', max_length=255)
+    food_unit = models.ForeignKey(FoodUnit, null=True, blank=True, on_delete=models.SET_NULL, related_name='+')
+    quantity = models.DecimalField('Số lượng nhập', max_digits=8, decimal_places=2)
+    unit_name = models.CharField('Đơn vị nhập', max_length=150, default='g')  # 'g' or a FoodUnit name
+    grams = models.DecimalField('Gram quy đổi', max_digits=9, decimal_places=2)
+    kcal = models.DecimalField(max_digits=9, decimal_places=2)
+    protein = models.DecimalField(max_digits=9, decimal_places=2)
+    carb = models.DecimalField(max_digits=9, decimal_places=2)
+    fat = models.DecimalField(max_digits=9, decimal_places=2)
+    fiber = models.DecimalField(max_digits=9, decimal_places=2, null=True, blank=True)
+    sugar = models.DecimalField(max_digits=9, decimal_places=2, null=True, blank=True)
+    sodium_mg = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['id']
+
+    def __str__(self):
+        return f'{self.food_name}: {self.quantity} {self.unit_name}'

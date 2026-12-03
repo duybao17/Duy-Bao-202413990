@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}{% if adding %}Thêm món{% else %}Sửa dòng{% endif %}{% endblock %}
+{% block content %}
+<section class="hero mb-4">
+  <h2>{% if adding %}Thêm{% else %}Sửa{% endif %}: {% if food %}{{ food.display_name }}{% else %}{{ item.food_name }}{% endif %}</h2>
+  {% if not food and not adding %}<p class="mb-0">Món gốc không còn; chỉ sửa được theo gram, số liệu được tính theo tỷ lệ từ bản chụp cũ.</p>{% endif %}
+</section>
+
+<form method="post" class="card-soft p-4 mb-3">
+  {% csrf_token %}
+  <div class="row g-3">
+    {% for field in form %}
+    <div class="col-md-6">
+      <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% for e in field.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if food %}
+  <hr>
+  <div class="fw-bold mb-2">Xem trước (ước tính; kết quả cuối do máy chủ tính)</div>
+  <div class="row text-center g-2" id="preview">
+    <div class="col-3"><div class="fw-bold fs-4" id="pv-kcal">-</div><div class="note">kcal</div></div>
+    <div class="col-3"><div class="fw-bold fs-4" style="color:#1fae5c" id="pv-protein">-</div><div class="note">Protein (g)</div></div>
+    <div class="col-3"><div class="fw-bold fs-4" style="color:#0aa7b6" id="pv-carb">-</div><div class="note">Carb (g)</div></div>
+    <div class="col-3"><div class="fw-bold fs-4" style="color:var(--purple)" id="pv-fat">-</div><div class="note">Fat (g)</div></div>
+  </div>
+  <div class="note text-center mt-2" id="pv-grams"></div>
+  {% endif %}
+
+  <div class="d-flex gap-2 mt-4">
+    <button class="btn btn-brand"><i class="bi bi-check-lg me-1"></i>Lưu</button>
+    <a href="{{ back }}" class="btn btn-ghost">Hủy</a>
+  </div>
+</form>
+
+{% if food %}
+{{ unit_grams|json_script:"unit-grams" }}
+<script>
+(function () {
+  var per100 = {kcal: {{ food.kcal_100g|stringformat:"s" }}, protein: {{ food.protein_100g|stringformat:"s" }},
+                carb: {{ food.carb_100g|stringformat:"s" }}, fat: {{ food.fat_100g|stringformat:"s" }}};
+  var unitGrams = JSON.parse(document.getElementById('unit-grams').textContent);
+  var qty = document.getElementById('id_quantity'), unit = document.getElementById('id_unit');
+  function show(id, v) { document.getElementById(id).textContent = v; }
+  function update() {
+    var q = parseFloat(String(qty.value).replace(',', '.'));
+    if (!(q > 0)) { ['kcal', 'protein', 'carb', 'fat'].forEach(function (k) { show('pv-' + k, '-'); }); show('pv-grams', ''); return; }
+    var g = unit.value === 'g' ? q : q * parseFloat(unitGrams[unit.value]);
+    ['kcal', 'protein', 'carb', 'fat'].forEach(function (k) { show('pv-' + k, (g / 100 * per100[k]).toFixed(1)); });
+    show('pv-grams', '= ' + g.toFixed(1) + ' g');
+  }
+  qty.addEventListener('input', update); unit.addEventListener('change', update); update();
+})();
+</script>
+{% endif %}
+{% endblock %}

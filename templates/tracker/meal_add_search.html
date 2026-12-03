@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Thêm món vào nhật ký{% endblock %}
+{% block content %}
+<section class="hero mb-4">
+  <h2>Thêm món vào bữa ăn</h2>
+  <p class="mb-3">Ngày {{ day|date:'d/m/Y' }}. Tìm thực phẩm (có dấu hoặc không dấu), rồi chọn món để nhập số lượng.</p>
+  <form method="get" class="card-soft p-3">
+    <input type="hidden" name="date" value="{{ day|date:'Y-m-d' }}">
+    <div class="row g-2">
+      <div class="col-md-3">
+        <select class="form-select" name="meal">
+          {% for value, label in meal_types %}<option value="{{ value }}" {% if value == meal %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-7"><input class="form-control" name="q" value="{{ q }}" placeholder="Ví dụ: ức gà, cơm, trứng..." autofocus></div>
+      <div class="col-md-2 d-grid"><button class="btn btn-brand"><i class="bi bi-search me-1"></i>Tìm</button></div>
+    </div>
+  </form>
+</section>
+
+{% if q %}
+<div class="card-soft p-2 mb-3">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr class="text-muted small"><th>Tên</th><th class="text-end">kcal/100 g</th><th></th></tr></thead>
+      <tbody>
+      {% for f in results %}
+        <tr>
+          <td class="fw-bold">{{ f.display_name }}<div class="note">{{ f.category_display }} · {{ f.get_state_display }}</div></td>
+          <td class="text-end">{{ f.kcal_100g|floatformat:0 }}</td>
+          <td class="text-end"><a class="btn btn-sm btn-brand" href="{% url 'meal_add_food' f.pk %}?date={{ day|date:'Y-m-d' }}&meal={{ meal }}">Chọn</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="3" class="text-center text-muted py-4">Không có món nào phù hợp.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+<a href="{% url 'meal_day' %}?date={{ day|date:'Y-m-d' }}" class="btn btn-ghost">&larr; Về nhật ký</a>
+{% endblock %}
