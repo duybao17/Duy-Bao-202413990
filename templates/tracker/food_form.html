@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero mb-4">
+  <h2>{{ title }}</h2>
+  <p class="mb-0">Nhập giá trị dinh dưỡng trên 100 g (lấy từ nhãn sản phẩm hoặc nguồn bạn tin cậy). Món này chỉ hiển thị với bạn.</p>
+</section>
+
+<form method="post" class="card-soft p-4">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="field-error mb-3"><i class="bi bi-exclamation-circle me-1"></i>{{ form.non_field_errors|join:' ' }}</div>{% endif %}
+  <div class="row g-3">
+    {% for field in form %}
+      <div class="{% if field.name == 'name_vi' %}col-12{% else %}col-md-6{% endif %}">
+        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for e in field.errors %}<div class="field-error"><i class="bi bi-exclamation-circle me-1"></i>{{ e }}</div>{% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <h5 class="fw-bold mt-4 mb-1">Đơn vị quy đổi</h5>
+  <p class="note">Tuỳ chọn, ví dụ "1 bó" = 200 g. Để trống các dòng không dùng; tick "Xóa" để bỏ một đơn vị đã lưu.</p>
+  {{ formset.management_form }}
+  {% if formset.non_form_errors %}<div class="field-error mb-2"><i class="bi bi-exclamation-circle me-1"></i>{{ formset.non_form_errors|join:' ' }}</div>{% endif %}
+  {% for uf in formset %}
+    <div class="row g-2 mb-2 align-items-start">
+      {{ uf.id }}
+      <div class="col-md-6">{{ uf.name }}{% for e in uf.name.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+      <div class="col-md-4">{{ uf.grams }}{% for e in uf.grams.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+      <div class="col-md-2 pt-2">{% if uf.instance.pk %}<label class="form-check-label">{{ uf.DELETE }} Xóa</label>{% endif %}</div>
+    </div>
+  {% endfor %}
+
+  <div class="mt-4 d-flex gap-2">
+    <button class="btn btn-brand"><i class="bi bi-check2-circle me-1"></i>Lưu món</button>
+    <a href="{% if food.pk %}{% url 'food_detail' food.pk %}{% else %}{% url 'food_list' %}{% endif %}" class="btn btn-ghost">Hủy</a>
+  </div>
+</form>
+{% endblock %}

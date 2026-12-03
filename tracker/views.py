@@ -63,6 +63,9 @@ def food_list(request):
     qs = visible_foods(request.user)
     q = request.GET.get('q', '').strip()
     category = request.GET.get('category', '').strip()
+    mine = request.GET.get('mine') == '1'
+    if mine:
+        qs = qs.filter(created_by=request.user)
     for word in text.search_words(q):  # accent-insensitive, Vietnamese or English
         qs = qs.filter(search_key__contains=text.needle(word))
     if category:
@@ -74,7 +77,7 @@ def food_list(request):
     categories = sorted(((c, category_names.category_vi(c)) for c in names), key=lambda x: x[1])
     return render(request, 'tracker/food_list.html', {
         'page': page, 'q': q, 'category': category, 'categories': categories,
-        'total': qs.count(),
+        'total': qs.count(), 'mine': mine,
     })
 
 
