@@ -5,6 +5,7 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 
+from .body_helpers import metrics_for_profile
 from .forms import BodyProfileForm
 from .models import BodyProfile, Food
 from .services import categories as category_names
@@ -21,7 +22,8 @@ def profile(request):
         obj.save()
         messages.success(request, 'Đã lưu hồ sơ.')
         return redirect('dashboard')
-    return render(request, 'tracker/profile_form.html', {'form': form})
+    return render(request, 'tracker/profile_form.html', {
+        'form': form, 'metrics': metrics_for_profile(instance)})
 
 
 def dashboard(request):
@@ -35,6 +37,7 @@ def dashboard(request):
     context = {
         'body': body,
         'age': age,
+        'metrics': metrics_for_profile(body),
         'bmr': round(t.bmr),
         'tdee': round(t.tdee),
         'kcal': round(t.kcal),

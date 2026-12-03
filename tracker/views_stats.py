@@ -8,6 +8,7 @@ from django.db.models import Count, Sum
 from django.shortcuts import render
 from django.urls import reverse
 
+from .body_helpers import metrics_for_user
 from .models import MealLogItem
 from .services import nutrition, stats
 from .views_meals import _targets, parse_day
@@ -45,6 +46,7 @@ def stats_view(request):
     ctx = {
         'mode': mode, 'day': day, 'start': start, 'end': end, 'has_profile': t is not None,
         'targets': t, 'today': date.today(),
+        'metrics': metrics_for_user(request.user),
         'step': 7 if mode == 'week' else 1,
         'prev_url': _url(mode, day - timedelta(days=7 if mode == 'week' else 1)),
         'next_url': _url(mode, day + timedelta(days=7 if mode == 'week' else 1)),

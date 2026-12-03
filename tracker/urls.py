@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views, views_foods, views_meals, views_stats
+from . import views, views_foods, views_body, views_meals, views_stats
 
 urlpatterns = [
     path('', views.dashboard, name='dashboard'),
@@ -15,5 +15,6 @@ urlpatterns = [
     path('meals/add/<int:food_pk>/', views_meals.meal_add_food, name='meal_add_food'),
     path('meals/items/<int:pk>/edit/', views_meals.meal_item_edit, name='meal_item_edit'),
     path('meals/items/<int:pk>/delete/', views_meals.meal_item_delete, name='meal_item_delete'),
+    path('metrics/', views_body.metrics_view, name='metrics'),
     path('stats/', views_stats.stats_view, name='stats'),
 ]

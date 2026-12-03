@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Thông số{% endblock %}
+{% block main_width %}1180px{% endblock %}
+{% block content %}
+<section class="hero mb-4">
+  <h2>Thông số</h2>
+  <p class="mb-0">Bản đồ liên kết: hồ sơ cơ thể, chỉ số cơ thể, mục tiêu dinh dưỡng và nhật ký ăn của ngày đã chọn.</p>
+</section>
+
+<div class="card-soft p-3 mb-4 d-flex align-items-center justify-content-between gap-2">
+  <a class="btn btn-ghost" href="?date={{ prev_day|date:'Y-m-d' }}" title="Hôm trước"><i class="bi bi-chevron-left"></i></a>
+  <form method="get" class="d-flex align-items-center gap-2">
+    <input type="date" class="form-control" name="date" value="{{ day|date:'Y-m-d' }}" onchange="this.form.submit()">
+    {% if not is_today %}<a class="btn btn-ghost" href="{% url 'metrics' %}">Hôm nay</a>{% endif %}
+  </form>
+  <a class="btn btn-ghost" href="?date={{ next_day|date:'Y-m-d' }}" title="Hôm sau"><i class="bi bi-chevron-right"></i></a>
+</div>
+
+{% if not has_profile %}
+<div class="card-soft p-4"><i class="bi bi-person-vcard me-2"></i>Chưa có hồ sơ cơ thể nên chưa có số liệu để hiển thị.
+  <a href="{% url 'profile' %}">Tạo hồ sơ</a></div>
+{% else %}
+
+<div class="card-soft p-3 mb-3 metrics-legend">
+  <span><i class="lg-line lg-core"></i>Dùng trong tính mục tiêu dinh dưỡng</span>
+  <span><i class="lg-line lg-track"></i>Chỉ số theo dõi (BMI, PBF, BFM, LBM), không đưa vào tính mục tiêu</span>
+  <span class="note">Bấm vào một ô để xem giải thích và làm nổi các đường liên quan.</span>
+</div>
+
+<div class="metrics-map" id="mmap">
+  <svg id="mlines" class="metrics-svg" aria-hidden="true"></svg>
+  <div class="metrics-cols">
+    {% for title, group, nodes in cols %}
+    <div class="metrics-col mc-{{ group }}">
+      <div class="metrics-col-title">{{ title }}</div>
+      {% for n in nodes %}
+      <button type="button" class="mnode mn-{{ group }}" data-node="{{ n.id }}">
+        <span class="mn-ic"><i class="bi {{ n.icon }}"></i></span>
+        <span class="mn-t"><b>{{ n.title }}</b>{% if n.sub %}<small>{{ n.sub }}</small>{% endif %}</span>
+        <span class="mn-v">{{ n.value }}{% if n.unit %}<small>{{ n.unit }}</small>{% endif %}</span>
+        {% if n.bar is not None %}<span class="mn-bar"><span style="width: {{ n.bar }}%; background: {{ n.color }}"></span></span>{% endif %}
+      </button>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card-soft p-4 mt-3" id="mexplain" aria-live="polite">
+  <div class="mex-default note">Bấm vào một ô trên bản đồ để xem: là gì, công thức, vì sao cần theo dõi và giới hạn.</div>
+  {% for title, group, nodes in cols %}{% for n in nodes %}
+  <div class="mex" data-for="{{ n.id }}">
+    <div class="fw-bold fs-5 mb-2">{{ n.title }}{% if n.sub and group == 'body' %} <span class="note">· {{ n.sub }}</span>{% endif %}</div>
+    <dl class="mex-list mb-0">
+      <dt>Là gì</dt><dd>{{ n.explain.what }}</dd>
+      <dt>Công thức</dt><dd>{{ n.explain.formula }}</dd>
+      <dt>Vì sao quan trọng</dt><dd>{{ n.explain.why }}</dd>
+      <dt>Giới hạn</dt><dd>{{ n.explain.limit }}</dd>
+    </dl>
+  </div>
+  {% endfor %}{% endfor %}
+</div>
+
+<div class="mt-3 note">
+  {% if not logged %}Ngày {{ day|date:'d/m/Y' }} chưa ghi bữa ăn nên cột nhật ký hiển thị 0%. <a href="{% url 'meal_day' %}?date={{ day|date:'Y-m-d' }}">Ghi bữa ăn</a><br>{% endif %}
+  {% if pbf_note %}PBF, BFM, LBM chưa ước lượng: {{ pbf_note }} BMI vẫn hiển thị.<br>{% endif %}
+  BMI, PBF, BFM, LBM chỉ là chỉ số theo dõi: protein mục tiêu tính theo cân nặng, không theo LBM, và kcal mục tiêu không dùng các chỉ số này. Chỉ số cơ thể lấy theo hồ sơ hiện tại (chưa có lịch sử cân nặng).
+  Toàn bộ số liệu chỉ mang tính tham khảo, không phải lời khuyên y tế.
+</div>
+
+{{ edges|json_script:"metrics-edges" }}
+<script src="{% static 'tracker/metrics.js' %}"></script>
+{% endif %}
+{% endblock %}

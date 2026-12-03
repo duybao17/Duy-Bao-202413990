@@ -86,6 +86,27 @@
 {% endif %}
 {% if has_profile %}<p class="note">Mục tiêu tính theo hồ sơ hiện tại (không lưu theo từng ngày), nên đổi hồ sơ sẽ đổi cách so sánh cho cả ngày cũ.</p>{% endif %}
 
+{% if metrics %}
+<div class="card-soft p-4 mt-4 mb-4">
+  <div class="fw-bold mb-3"><i class="bi bi-diagram-3 me-1"></i>Chỉ số cơ thể hiện tại</div>
+  <div class="row g-3">
+    <div class="col-md-6"><div class="tile border-0 p-0"><div class="tile-icon ic-teal"><i class="bi bi-rulers"></i></div>
+      <div><div class="tile-title">BMI</div><div class="tile-sub">{{ metrics.bmi_category }}</div></div>
+      <div class="tile-value">{{ metrics.bmi }}<small>kg/m²</small></div></div></div>
+    <div class="col-md-6"><div class="tile border-0 p-0"><div class="tile-icon ic-purple"><i class="bi bi-percent"></i></div>
+      <div><div class="tile-title">PBF</div><div class="tile-sub">Ước lượng, sai số khoảng 4-5 điểm %</div></div>
+      <div class="tile-value">{% if metrics.pbf is not None %}{{ metrics.pbf }}<small>%</small>{% else %}—<small>chưa ước lượng</small>{% endif %}</div></div></div>
+    <div class="col-md-6"><div class="tile border-0 p-0"><div class="tile-icon ic-orange"><i class="bi bi-droplet-half"></i></div>
+      <div><div class="tile-title">BFM</div><div class="tile-sub">Khối lượng mỡ{% if metrics.bfm_pct is not None %} · {{ metrics.bfm_pct }}% cân nặng{% endif %}</div></div>
+      <div class="tile-value">{% if metrics.bfm is not None %}{{ metrics.bfm }}<small>kg</small>{% else %}—{% endif %}</div></div></div>
+    <div class="col-md-6"><div class="tile border-0 p-0"><div class="tile-icon ic-green"><i class="bi bi-heart-pulse"></i></div>
+      <div><div class="tile-title">LBM</div><div class="tile-sub">Khối lượng nạc{% if metrics.lbm_pct is not None %} · {{ metrics.lbm_pct }}% cân nặng{% endif %}</div></div>
+      <div class="tile-value">{% if metrics.lbm is not None %}{{ metrics.lbm }}<small>kg</small>{% else %}—{% endif %}</div></div></div>
+  </div>
+  <p class="note mt-3 mb-0">Tính theo hồ sơ hiện tại; hệ thống chưa lưu lịch sử cân nặng nên không có diễn biến theo ngày. Chỉ mang tính tham khảo.{% if metrics.pbf_note %} {{ metrics.pbf_note }}{% endif %} <a href="{% url 'metrics' %}">Xem bản đồ Thông số</a></p>
+</div>
+{% endif %}
+
 {{ chart|json_script:"chart-data" }}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <script>

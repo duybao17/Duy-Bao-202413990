@@ -100,3 +100,69 @@ h1, h2, h3, .display-6 { font-weight: 800; letter-spacing: -0.02em; }
   border-color: var(--orange); box-shadow: 0 0 0 .2rem rgba(255, 107, 53, .18);
 }
 .field-error { color: #c0392b; font-size: .8rem; font-weight: 600; margin-top: .25rem; }
+
+/* ---- metrics map (page "Thông số") ---- */
+.metrics-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; align-items: center; font-size: .85rem; font-weight: 600; }
+.lg-line { display: inline-block; width: 30px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: .45rem; }
+.lg-core { border-color: var(--brown); }
+.lg-track { border-color: #0aa7b6; border-top-style: dashed; }
+
+.metrics-map { position: relative; }
+.metrics-svg { position: absolute; left: 0; top: 0; pointer-events: none; display: none; overflow: visible; }
+.metrics-cols { position: relative; display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+.metrics-col { display: flex; flex-direction: column; gap: .6rem; justify-content: space-evenly; }
+.metrics-col-title {
+  font-weight: 800; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); padding-left: .25rem;
+}
+@media (min-width: 992px) {
+  .metrics-cols { grid-template-columns: repeat(4, 1fr); gap: 0 4.2rem; }
+  .metrics-svg { display: block; }
+}
+
+.mnode {
+  position: relative; z-index: 1; width: 100%; text-align: left; border: 2px solid transparent;
+  background: var(--card); border-radius: 18px; padding: .6rem .8rem; font: inherit; color: var(--ink);
+  box-shadow: 0 4px 16px rgba(91, 58, 36, .10); cursor: pointer;
+  display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: .6rem;
+  transition: transform .12s, box-shadow .12s, opacity .12s, border-color .12s;
+}
+.mnode:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(91, 58, 36, .16); }
+.mnode:focus-visible { outline: 3px solid rgba(255, 107, 53, .45); outline-offset: 2px; }
+.mnode.sel { border-color: var(--orange); }
+.mnode.rel { border-color: var(--brown); }
+.mnode.dimmed { opacity: .45; }
+.mn-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 1.15rem; background: #f1e7da; color: var(--brown); }
+.mn-t b { display: block; font-weight: 700; font-size: .9rem; line-height: 1.2; }
+.mn-t small { display: block; font-size: .72rem; color: var(--muted); font-weight: 600; line-height: 1.25; }
+.mn-v { text-align: right; font-weight: 800; font-size: 1rem; line-height: 1.15; }
+.mn-v small { display: block; font-weight: 600; font-size: .7rem; color: var(--muted); }
+.mn-bar { grid-column: 1 / -1; height: 8px; border-radius: 999px; background: #ece6df; overflow: hidden; }
+.mn-bar > span { display: block; height: 100%; border-radius: 999px; }
+
+.mn-body { border: 2px dashed #0aa7b6; background: #f3fcfd; }
+.mn-body .mn-ic { background: #d9f6f9; color: #0aa7b6; }
+.mn-target .mn-ic { background: #ffe6dc; color: var(--orange); }
+.mn-eaten .mn-ic { background: #dcf7e8; color: #1fae5c; }
+.mn-body.sel { border-style: solid; border-color: #0aa7b6; }
+.mn-body.rel { border-color: #0aa7b6; }
+
+.metrics-svg .edge { fill: none; stroke-width: 2; transition: opacity .12s, stroke-width .12s; }
+.metrics-svg .edge.core { stroke: var(--brown); opacity: .28; }
+.metrics-svg .edge.track { stroke: #0aa7b6; stroke-dasharray: 7 5; opacity: .5; }
+.metrics-svg .edge.dim { opacity: .08; }
+.metrics-svg .edge.active { opacity: 1; stroke-width: 3; }
+.metrics-svg .elabel { display: none; }
+.metrics-svg .elabel.show { display: block; }
+.metrics-svg .elabel text { font-size: 11px; font-weight: 700; fill: var(--ink); }
+.metrics-svg .elabel rect { fill: #fff; stroke: var(--brown); stroke-width: 1; }
+.metrics-svg .elabel.track rect { stroke: #0aa7b6; }
+
+.mex { display: none; }
+.js .mex.on { display: block; }
+.mex-list dt { font-size: .75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-top: .7rem; }
+.mex-list dd { margin: .15rem 0 0; }
+html:not(.js) .mex { display: block; margin-bottom: 1.25rem; }
+html:not(.js) .mex-default { display: none; }
+#mexplain.has-sel .mex-default { display: none; }
+
