@@ -23,6 +23,7 @@ Hệ thống web hỗ trợ theo dõi dinh dưỡng và hồi phục cho ngườ
 | Tập luyện | Thêm, sửa, xóa và hiển thị bài tập hằng ngày |
 | Thống kê | Xem nhật ký theo ngày, tuần, tháng |
 | Mục tiêu | Chọn mục tiêu tăng cơ hoặc giảm mỡ |
+| Chỉ số cơ thể | Tính BMI, tỷ lệ mỡ cơ thể (PBF), khối lượng mỡ (BFM) và khối lượng nạc (LBM) từ hồ sơ cơ thể |
 
 ### 2.2 Cải tiến (sau khi hoàn thành hệ thống cơ bản)
 
@@ -94,3 +95,33 @@ U.S. Department of Agriculture, Agricultural Research Service, Beltsville Human 
 \- Khi tìm không dấu, kết quả có thể lẫn các từ chỉ khác nhau về dấu, ví dụ "chua" và "chưa".  
 \- Dữ liệu xuất phát từ thực phẩm của Hoa Kỳ, nên có thể lệch so với sản phẩm cùng loại bán ở Việt Nam.  
 \- Dự án chỉ chọn nguyên liệu phổ biến, không bao gồm toàn bộ 7.793 thực phẩm của SR Legacy.  
+
+## 6. Chỉ số cơ thể
+
+| Chỉ số | Cách tính | Ghi chú |
+|---|---|---|
+| BMI | cân nặng (kg) / chiều cao (m)² | Phân loại theo WHO: dưới 18,5 thiếu cân; 18,5 đến 24,9 bình thường; 25 đến 29,9 thừa cân; từ 30 béo phì |
+| PBF | công thức CUN-BAE (mục 6.1) | Ước lượng |
+| BFM | cân nặng × PBF / 100 | Ước lượng |
+| LBM | cân nặng − BFM | Ước lượng |
+
+### 6.1 Ước lượng PBF
+
+Hệ thống không có số đo từ máy nên ước lượng PBF bằng công thức CUN-BAE (Gómez-Ambrosi và cộng sự, 2012):
+
+```
+PBF = −44,988 + 0,503·tuổi + 10,689·G + 3,172·BMI − 0,026·BMI²
+      + 0,181·BMI·G − 0,02·BMI·tuổi − 0,005·BMI²·G + 0,00021·BMI²·tuổi
+```
+
+G = 0 với nam, G = 1 với nữ.
+
+CUN-BAE chỉ cần BMI, tuổi và giới tính, và được kiểm chứng bằng máy Bod Pod trên hơn 6.000 người.
+
+Lưu ý:
+
+\- Xây dựng trên người da trắng từ 18 đến 80 tuổi; ngoài khoảng này hệ thống chỉ hiển thị BMI.  
+\- Có thể lệch với người châu Á.  
+\- Do sai số, PBF, BFM và LBM chỉ nên dùng để tham khảo.  
+
+Nguồn: Gómez-Ambrosi J, et al. Clinical usefulness of a new equation for estimating body fat. Diabetes Care. 2012;35(2):383-388. doi:10.2337/dc11-1334. https://pmc.ncbi.nlm.nih.gov/articles/PMC3263863 (truy cập 2026-12-03).
