@@ -2,15 +2,19 @@
 phase 1 records and the meal diary. Pure Python, Decimal only, no Django imports.
 
 Short source notes (shown nowhere in the UI; the README carries the references):
-  - Protein 1.4-2.0 g/kg/day, 0.25-0.4 g/kg per post-workout meal, carb per
-    load band, 1.0-1.2 g/kg/h between two sessions: ISSN 2017 (protein),
-    ISSN 2018 / ACSM-AND-DC 2016 (carbohydrate).
+  - Protein 1.4-2.0 g/kg/day and 0.25-0.4 g/kg per post-workout meal: ISSN 2017
+    (Jager), Morton 2018, Kerksick 2017 (ISSN nutrient timing).
+  - Carb per load band and 1.0-1.2 g/kg/h between two sessions: Thomas 2016
+    (ACSM/AND/DC joint position stand).
   - Night sleep >= 7 h for adults: Watson 2015 (AASM/SRS consensus).
-  - Nap under 30 min: Dutheil 2021 (review).
+  - Nap under 30 min: Walsh 2021 (expert consensus for athletes).
   - Strength >= 2 days/week, 150 min/week of other activity: WHO 2020.
-  - Weight-loss pace 0.45-0.9 kg/week: ACSM position stand 2009.
-  - Water base 2.0 L (men) / 1.6 L (women) of DRINKS, +0.4-0.8 L per training
-    hour: adapted from EFSA 2010 and Thomas 2016 (ACSM/AND/DC joint position).
+  - Each major muscle group >= 2 sessions/week: ACSM 2026, Schoenfeld 2016/2019.
+  - Weight-loss pace 0.45-0.9 kg/week: CDC; keep resistance training while in
+    deficit: ISSN 2026, Murphy 2022.
+  - Gain: protein 1.6-2.2 g/kg and surplus 10-20 %: Iraki 2019 (narrative review).
+  - Water base 2.0 L (men) / 1.6 L (women) of DRINKS: EFSA 2010 total water
+    2.0/2.5 L, drinks about 80 %. +0.4-0.8 L per training hour: Thomas 2016.
 
 PROJECT CONVENTIONS (estimates, not published thresholds): the training load
 bands by total minutes, the carb band assigned to each load, the kcal "close to
