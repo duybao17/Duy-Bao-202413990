@@ -138,3 +138,17 @@ Mức tải tập theo tổng số phút: nghỉ (0), nhẹ (dưới 45), vừa 
 \- Giảm mỡ: protein từ 1,6 g/kg, thâm hụt không quá khoảng 500 kcal mỗi ngày, giảm 0,45–0,9 kg mỗi tuần (ISSN 2026; Murphy 2022; CDC).  
 \- Giữ cân: protein 1,4–2,0 g/kg.  
 \- Tăng cơ: protein 1,6–2,2 g/kg, dư năng lượng khoảng 10–20% (Iraki 2019).
+
+## 8. Demo của hệ thống
+
+Bản demo chạy trên máy cục bộ tại [http://nutrition-recovery-baodd-bk.test:8001/](http://nutrition-recovery-baodd-bk.test:8001/). Hồ sơ mẫu: nam, 24 tuổi, 172 cm, 68 kg, vận động vừa, mục tiêu tăng cơ. Dữ liệu ăn uống, giấc ngủ, nước và tập luyện được tạo mẫu cho tuần 30/11 – 05/12/2026.
+
+| Chức năng | Liên kết |
+|---|---|
+| Mục tiêu dinh dưỡng | [/](http://nutrition-recovery-baodd-bk.test:8001/) |
+| Nhật ký bữa ăn | [/meals/?date=2026-12-05](http://nutrition-recovery-baodd-bk.test:8001/meals/?date=2026-12-05) |
+| Thống kê tuần | [/stats/?mode=week&date=2026-12-05](http://nutrition-recovery-baodd-bk.test:8001/stats/?mode=week&date=2026-12-05) |
+| Hồi phục theo tuần | [/recovery/?mode=week&date=2026-12-05](http://nutrition-recovery-baodd-bk.test:8001/recovery/?mode=week&date=2026-12-05) |
+| Đánh giá theo ngày | [/evaluation/?mode=day&date=2026-12-04](http://nutrition-recovery-baodd-bk.test:8001/evaluation/?mode=day&date=2026-12-04) |
+| Đánh giá theo tuần | [/evaluation/?mode=week&date=2026-12-05](http://nutrition-recovery-baodd-bk.test:8001/evaluation/?mode=week&date=2026-12-05) |
+| Chỉ số cơ thể | [/metrics/?date=2026-12-05](http://nutrition-recovery-baodd-bk.test:8001/metrics/?date=2026-12-05) |
