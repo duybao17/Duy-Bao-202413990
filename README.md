@@ -6,33 +6,22 @@ Hệ thống web hỗ trợ theo dõi dinh dưỡng và hồi phục cho ngườ
 
 ## 1. Mục tiêu
 
-\- Ghi nhận bữa ăn và bài tập hằng ngày.  
-\- Tính năng lượng, macro (protein, carb, fat) và một số chất dinh dưỡng từ cơ sở dữ liệu thực phẩm.  
-\- Xem lịch sử theo ngày, tuần, tháng.  
-\- Đánh giá chế độ ăn và gợi ý hồi phục sau tập (giai đoạn cải tiến).  
+\- Ghi nhận bữa ăn hằng ngày, tính năng lượng và macro (protein, carb, fat) từ cơ sở dữ liệu thực phẩm.  
+\- So sánh lượng ăn với mục tiêu cá nhân tính từ hồ sơ cơ thể.  
+\- Ghi giấc ngủ, nước uống và buổi tập.  
+\- Đánh giá mức đáp ứng dinh dưỡng, mức hồi phục và gợi ý theo ngày, tuần.  
 
 ## 2. Tính năng
 
-### 2.1 Phạm vi chính
-
 | Nhóm | Tính năng |
 |---|---|
-| Bữa ăn | Thêm, sửa, xóa và hiển thị bữa ăn; nhập khối lượng từng món (ví dụ: 110 g cá hồi, 100 ml sữa, 2 lát táo) |
-| Dinh dưỡng | Tính năng lượng, protein, carb, fat và vi chất từ cơ sở dữ liệu USDA FoodData Central |
-| Món Việt | Bổ sung danh mục món ăn Việt Nam |
-| Tập luyện | Thêm, sửa, xóa và hiển thị bài tập hằng ngày |
-| Thống kê | Xem nhật ký theo ngày, tuần, tháng |
-| Mục tiêu | Chọn mục tiêu tăng cơ hoặc giảm mỡ |
-| Chỉ số cơ thể | Tính BMI, tỷ lệ mỡ cơ thể (PBF), khối lượng mỡ (BFM) và khối lượng nạc (LBM) từ hồ sơ cơ thể |
-
-### 2.2 Cải tiến (sau khi hoàn thành hệ thống cơ bản)
-
-| Tính năng | Mô tả |
-|---|---|
-| Đánh giá chế độ ăn | So sánh lượng ăn trong ngày hoặc tuần với mức tham chiếu, từ đó nhận xét đạt hoặc chưa đạt |
-| Gợi ý hồi phục | Đề xuất phương án hồi phục dựa trên lượng ăn và dữ liệu tập luyện |
-| Dữ liệu bổ sung | Giấc ngủ, lượng nước uống, môn thể thao, lịch sử cân nặng |
-
+| Hồ sơ và mục tiêu | Nhập thông tin cơ thể và mục tiêu (giảm, giữ, tăng); tính BMR, TDEE, kcal, protein, carb, fat mục tiêu |
+| Thực phẩm | Tìm kiếm tiếng Việt không dấu, xem dinh dưỡng 306 nguyên liệu USDA; thêm, sửa, xóa món tự tạo |
+| Nhật ký bữa ăn | Thêm, sửa, xóa món theo gram hoặc đơn vị (ví dụ: 110 g cá hồi, 2 quả chuối); tổng theo bữa và theo ngày |
+| Thống kê | Tổng kcal và macro theo ngày, tuần, có biểu đồ và so với mục tiêu |
+| Chỉ số cơ thể | Tính BMI, PBF, BFM, LBM và hiển thị trên trang Thông số |
+| Hồi phục | Ghi giấc ngủ, nước uống, buổi tập (gym theo nhóm cơ và 7 môn thể thao); xem theo ngày, tuần |
+| Đánh giá | Đánh giá dinh dưỡng so với tải tập và mức hồi phục; gợi ý theo ngày, lộ trình theo tuần |
 ## 3. Sơ đồ hệ thống
 
 ![Sơ đồ hệ thống](docs/system-diagram.png)
