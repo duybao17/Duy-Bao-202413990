@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Hồi phục theo tuần{% endblock %}
+{% block content %}
+{% include 'tracker/_recovery_header.html' %}
+
+<div class="card-soft p-4 mb-4">
+  <div class="fw-bold mb-2">Tổng kết tuần</div>
+  <div class="row g-3">
+    <div class="col-6 col-md-3"><div class="fw-bold fs-4" style="color: var(--orange)">{{ summary.training_days }}</div><div class="note">ngày tập / 7 ({{ summary.sessions }} buổi)</div></div>
+    <div class="col-6 col-md-3"><div class="fw-bold fs-4" style="color: var(--orange)">{{ summary.total_minutes }}</div><div class="note">tổng phút tập</div></div>
+    <div class="col-6 col-md-3"><div class="fw-bold fs-4" style="color: var(--purple)">{% if summary.avg_sleep_total is not None %}{{ summary.avg_sleep_total|floatformat:"-1" }}{% else %}—{% endif %}</div>
+      <div class="note">giờ ngủ TB/ngày ({{ summary.sleep_days }}/7 ngày){% if summary.avg_sleep_total is not None %}<br>tối {{ summary.avg_night|floatformat:"-1" }} + trưa {{ summary.avg_nap|floatformat:"-1" }}{% endif %}</div></div>
+    <div class="col-6 col-md-3"><div class="fw-bold fs-4" style="color:#0aa7b6">{% if summary.avg_water is not None %}{{ summary.avg_water|floatformat:"-2" }}{% else %}—{% endif %}</div><div class="note">lít nước TB/ngày ({{ summary.water_days }}/7 ngày)</div></div>
+  </div>
+  <div class="mt-3">
+    <div class="note fw-bold">Số buổi theo nhóm cơ (chỉ tính buổi gym)</div>
+    {% if summary.muscle_sessions %}<div class="rec-chips mt-1">{% for key, label, n in summary.muscle_sessions %}<span class="fw-bold">{{ label|capfirst }}: {{ n }}</span>{% endfor %}</div>
+    {% else %}<div class="note">Tuần này chưa có buổi gym.</div>{% endif %}
+  </div>
+  <p class="note mt-3 mb-0">Giờ ngủ và nước chỉ tính trung bình trên các ngày đã ghi, ngày chưa ghi không được tính là 0.</p>
+</div>
+
+<div class="card-soft p-3 mb-4">
+  {% for r in rows %}{% with d=r.d %}
+  <a class="rec-week-row {% if d.day == today %}rec-today{% endif %}" href="{{ r.url }}">
+    <div class="rec-week-day">{{ d.day|date:'D' }}<small>{{ d.day|date:'d/m' }}</small></div>
+    <div class="rec-week-body">
+      {% if d.rest %}<div class="rec-rest">Nghỉ</div>
+      {% else %}<div class="fw-bold">{% for w in d.workouts %}{{ w.text }}{% if not forloop.last %} · {% endif %}{% endfor %}</div>{% endif %}
+      <div class="rec-meta">
+        <i class="bi bi-moon-stars"></i> {% if d.sleep_logged %}tối {{ d.night|floatformat:"-1" }} h{% if d.nap %} + trưa {{ d.nap|floatformat:"-1" }} h{% endif %}{% else %}<span class="none">chưa ghi</span>{% endif %}
+        &nbsp;·&nbsp; <i class="bi bi-droplet-half"></i> {% if d.water_logged %}{{ d.water|floatformat:"-2" }} L{% else %}<span class="none">chưa ghi</span>{% endif %}
+      </div>
+    </div>
+  </a>
+  {% endwith %}{% endfor %}
+</div>
+
+<div class="card-soft p-4 mb-4">
+  <div class="fw-bold mb-2">Giờ ngủ theo ngày</div>
+  <canvas id="sleepChart" height="120"></canvas>
+</div>
+<div class="card-soft p-4 mb-4">
+  <div class="fw-bold mb-2">Nước uống theo ngày (lít)</div>
+  <canvas id="waterChart" height="120"></canvas>
+</div>
+
+{{ chart|json_script:"chart-data" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+  if (typeof Chart === 'undefined') return;
+  var d = JSON.parse(document.getElementById('chart-data').textContent);
+  Chart.defaults.font.family = "'Manrope', system-ui, sans-serif";
+  Chart.defaults.font.weight = '600';
+  new Chart(document.getElementById('sleepChart'), {type: 'bar',
+    data: {labels: d.labels, datasets: [
+      {label: 'Ngủ tối', data: d.night, backgroundColor: '#b06ad8', borderRadius: 6},
+      {label: 'Ngủ trưa', data: d.nap, backgroundColor: '#ff6b35', borderRadius: 6}]},
+    options: {scales: {x: {stacked: true}, y: {stacked: true, beginAtZero: true, title: {display: true, text: 'giờ'}}}}});
+  new Chart(document.getElementById('waterChart'), {type: 'bar',
+    data: {labels: d.labels, datasets: [{label: 'Nước (lít)', data: d.water, backgroundColor: '#1ec8d8', borderRadius: 8}]},
+    options: {scales: {y: {beginAtZero: true, title: {display: true, text: 'lít'}}}, plugins: {legend: {display: false}}}});
+})();
+</script>
+{% endblock %}

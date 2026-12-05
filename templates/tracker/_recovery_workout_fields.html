@@ -1,0 +1,24 @@
+{{ form.date }}
+<div class="row g-3">
+  <div class="col-sm-4"><label class="form-label" for="{{ form.slot.id_for_label }}">{{ form.slot.label }}</label>{{ form.slot }}
+    {% for e in form.slot.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+  <div class="col-sm-4"><label class="form-label" for="{{ form.sport.id_for_label }}">{{ form.sport.label }}</label>{{ form.sport }}
+    {% for e in form.sport.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+  <div class="col-sm-4"><label class="form-label" for="{{ form.duration_minutes.id_for_label }}">{{ form.duration_minutes.label }}</label>{{ form.duration_minutes }}
+    {% for e in form.duration_minutes.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+  <div class="col-12 muscle-box" data-sport="{{ form.sport.id_for_label }}">
+    <label class="form-label">{{ form.muscle_groups.label }}</label>
+    <div class="rec-chips">{% for cb in form.muscle_groups %}<div class="form-check">{{ cb.tag }}<label class="form-check-label" for="{{ cb.id_for_label }}">{{ cb.choice_label }}</label></div>{% endfor %}</div>
+    {% for e in form.muscle_groups.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  </div>
+</div>
+{% for e in form.date.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+{% for e in form.non_field_errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+<script>
+(function () {
+  var box = document.currentScript.parentNode.querySelector('.muscle-box');
+  var sport = document.getElementById(box.dataset.sport);
+  function sync() { box.style.display = sport.value === 'gym' ? '' : 'none'; }
+  sport.addEventListener('change', sync); sync();
+})();
+</script>

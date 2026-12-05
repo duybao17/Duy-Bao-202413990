@@ -1,7 +1,8 @@
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import models
 
-from .services import categories, text
+from .services import categories, text, wellness
 
 
 class BodyProfile(models.Model):
@@ -160,3 +161,87 @@ class MealLogItem(models.Model):
 
     def __str__(self):
         return f'{self.food_name}: {self.quantity} {self.unit_name}'
+
+
+# ---- Recovery data (health extension, phase 1): sleep, water, workouts ----
+class SleepLog(models.Model):
+    """Hours slept by one user on one day (night sleep and nap)."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='sleep_logs'
+    )
+    date = models.DateField('Ngày')
+    night_hours = models.DecimalField('Ngủ tối (giờ)', max_digits=3, decimal_places=1)
+    nap_hours = models.DecimalField('Ngủ trưa (giờ)', max_digits=2, decimal_places=1, default=0)
+
+    class Meta:
+        ordering = ['date']
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'date'], name='uniq_sleep_user_date'),
+        ]
+
+    def __str__(self):
+        return f'Giấc ngủ {self.date}: {self.night_hours} + {self.nap_hours} giờ'
+
+    def clean(self):
+        try:
+            wellness.check_sleep(self.night_hours, self.nap_hours)
+        except ValueError as e:
+            raise ValidationError(str(e))
+
+
+class WaterLog(models.Model):
+    """Estimated water drunk by one user on one day, in litres."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='water_logs'
+    )
+    date = models.DateField('Ngày')
+    liters = models.DecimalField('Nước uống (lít)', max_digits=4, decimal_places=2)
+
+    class Meta:
+        ordering = ['date']
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'date'], name='uniq_water_user_date'),
+        ]
+
+    def __str__(self):
+        return f'Nước {self.date}: {self.liters} L'
+
+    def clean(self):
+        try:
+            wellness.check_water(self.liters)
+        except ValueError as e:
+            raise ValidationError(str(e))
+
+
+class WorkoutSession(models.Model):
+    """One workout of one user on one day. A day may have several sessions and a
+    day without any is a rest day (no row). `sport` and `muscle_groups` hold the
+    stable keys of services.wellness (muscle_groups only for gym)."""
+
+    SLOT_CHOICES = wellness.SLOTS
+    SPORT_CHOICES = wellness.SPORTS
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='workout_sessions'
+    )
+    date = models.DateField('Ngày')
+    slot = models.CharField('Buổi', max_length=9, choices=SLOT_CHOICES)
+    sport = models.CharField('Môn', max_length=10, choices=SPORT_CHOICES)
+    muscle_groups = models.JSONField('Nhóm cơ', default=list, blank=True)
+    duration_minutes = models.PositiveSmallIntegerField('Thời lượng (phút)')
+
+    class Meta:
+        ordering = ['date', 'id']
+        indexes = [models.Index(fields=['user', 'date'], name='workout_user_date_idx')]
+
+    def __str__(self):
+        return wellness.describe_workout(self.slot, self.sport, self.muscle_groups, self.duration_minutes)
+
+    def clean(self):
+        try:
+            self.muscle_groups = wellness.check_workout(
+                self.slot, self.sport, self.muscle_groups, self.duration_minutes)
+        except ValueError as e:
+            raise ValidationError(str(e))

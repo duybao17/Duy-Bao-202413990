@@ -1,0 +1,19 @@
+<section class="hero mb-4">
+  <h2>Hồi phục</h2>
+  <p>Ghi giấc ngủ, nước uống và buổi tập theo ngày.</p>
+  <div class="btn-group" role="group" aria-label="Chế độ xem">
+    <a class="btn {% if mode == 'day' %}btn-brand{% else %}btn-ghost{% endif %}" href="{{ day_url }}">Ngày</a>
+    <a class="btn {% if mode == 'week' %}btn-brand{% else %}btn-ghost{% endif %}" href="{{ week_url }}">Tuần</a>
+  </div>
+</section>
+
+<div class="card-soft p-3 mb-4 d-flex align-items-center justify-content-between gap-2">
+  <a class="btn btn-ghost" href="{{ prev_url }}" title="{% if mode == 'week' %}Tuần trước{% else %}Hôm trước{% endif %}"><i class="bi bi-chevron-left"></i></a>
+  <form method="get" class="d-flex flex-wrap align-items-center justify-content-center gap-2">
+    <input type="hidden" name="mode" value="{{ mode }}">
+    <input type="date" class="form-control" name="date" value="{{ day|date:'Y-m-d' }}" onchange="this.form.submit()" style="width:auto">
+    {% if mode == 'week' %}<span class="note">Tuần {{ start|date:'d/m' }} – {{ end|date:'d/m/Y' }}</span>{% endif %}
+    {% if day != today %}<a class="btn btn-ghost" href="{{ now_url }}">Hôm nay</a>{% endif %}
+  </form>
+  <a class="btn btn-ghost" href="{{ next_url }}" title="{% if mode == 'week' %}Tuần sau{% else %}Hôm sau{% endif %}"><i class="bi bi-chevron-right"></i></a>
+</div>

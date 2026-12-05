@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Hồi phục{% endblock %}
+{% block content %}
+{% include 'tracker/_recovery_header.html' %}
+<p class="fw-bold mb-3">{{ day|date:'l, d/m/Y' }}</p>
+
+{# ---- Giấc ngủ ---- #}
+<div class="card-soft p-4 mb-4" id="sleep">
+  <div class="rec-card-title"><span class="tile-icon ic-purple"><i class="bi bi-moon-stars"></i></span> Giấc ngủ
+    <span class="rec-value">{% if sleep %}{{ sleep_total|floatformat:"-1" }} giờ<small>tối {{ sleep.night_hours|floatformat:"-1" }} + trưa {{ sleep.nap_hours|floatformat:"-1" }}</small>{% else %}<small>chưa ghi</small>{% endif %}</span></div>
+  <form method="post" action="{% url 'recovery_sleep_save' %}">
+    {% csrf_token %}{{ sleep_form.date }}
+    <div class="row g-3 align-items-end">
+      <div class="col-sm-4"><label class="form-label" for="{{ sleep_form.night_hours.id_for_label }}">{{ sleep_form.night_hours.label }}</label>{{ sleep_form.night_hours }}
+        {% for e in sleep_form.night_hours.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+      <div class="col-sm-4"><label class="form-label" for="{{ sleep_form.nap_hours.id_for_label }}">{{ sleep_form.nap_hours.label }}</label>{{ sleep_form.nap_hours }}
+        {% for e in sleep_form.nap_hours.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+      <div class="col-sm-4 d-flex gap-2"><button class="btn btn-brand">{% if sleep %}Cập nhật{% else %}Lưu{% endif %}</button></div>
+    </div>
+    {% for e in sleep_form.date.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  </form>
+  {% if sleep %}
+  <form method="post" action="{% url 'recovery_sleep_delete' %}" class="mt-2" onsubmit="return confirm('Xóa giấc ngủ của ngày này?');">
+    {% csrf_token %}<input type="hidden" name="date" value="{{ day|date:'Y-m-d' }}">
+    <button class="btn btn-sm btn-ghost"><i class="bi bi-trash me-1"></i>Xóa</button></form>
+  {% endif %}
+  <p class="note mt-2 mb-0">Ngủ tối 0–16 giờ, ngủ trưa 0–6 giờ. Nhập lại trong cùng ngày sẽ sửa bản ghi cũ.</p>
+</div>
+
+{# ---- Nước uống ---- #}
+<div class="card-soft p-4 mb-4" id="water">
+  <div class="rec-card-title"><span class="tile-icon ic-teal"><i class="bi bi-droplet-half"></i></span> Nước uống
+    <span class="rec-value">{% if water %}{{ water.liters|floatformat:"-2" }} lít{% else %}<small>chưa ghi</small>{% endif %}</span></div>
+  <form method="post" action="{% url 'recovery_water_save' %}">
+    {% csrf_token %}{{ water_form.date }}
+    <div class="row g-3 align-items-end">
+      <div class="col-sm-5"><label class="form-label" for="{{ water_form.liters.id_for_label }}">{{ water_form.liters.label }}</label>{{ water_form.liters }}
+        {% for e in water_form.liters.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+      <div class="col-sm-7 d-flex flex-wrap align-items-center gap-2">
+        <div class="rec-quick" data-target="{{ water_form.liters.id_for_label }}">
+          <button type="button" class="btn btn-ghost" data-add="0.25">+0,25 L</button>
+          <button type="button" class="btn btn-ghost" data-add="0.5">+0,5 L</button>
+        </div>
+        <button class="btn btn-brand">{% if water %}Cập nhật{% else %}Lưu{% endif %}</button>
+      </div>
+    </div>
+    {% for e in water_form.date.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+  </form>
+  {% if water %}
+  <form method="post" action="{% url 'recovery_water_delete' %}" class="mt-2" onsubmit="return confirm('Xóa lượng nước của ngày này?');">
+    {% csrf_token %}<input type="hidden" name="date" value="{{ day|date:'Y-m-d' }}">
+    <button class="btn btn-sm btn-ghost"><i class="bi bi-trash me-1"></i>Xóa</button></form>
+  {% endif %}
+  <p class="note mt-2 mb-0">Lượng nước ước lượng cả ngày, từ 0 đến 10 lít. Các nút +0,25 L và +0,5 L chỉ cộng vào ô nhập, bấm Lưu để ghi.</p>
+</div>
+
+{# ---- Tập luyện ---- #}
+<div class="card-soft p-4 mb-4" id="workouts">
+  <div class="rec-card-title"><span class="tile-icon ic-orange"><i class="bi bi-lightning-charge"></i></span> Tập luyện
+    <span class="rec-value">{% if workouts %}{{ minutes }} phút<small>{{ workouts|length }} buổi</small>{% else %}Nghỉ{% endif %}</span></div>
+  {% for w, text in workouts %}
+  <div class="rec-session">
+    <div class="fw-bold">{{ text }}</div>
+    <div class="ms-auto text-nowrap">
+      <a class="btn btn-sm btn-ghost" href="{% url 'recovery_workout_edit' w.pk %}" title="Sửa"><i class="bi bi-pencil"></i></a>
+      <form method="post" action="{% url 'recovery_workout_delete' w.pk %}" class="d-inline" onsubmit="return confirm('Xóa buổi tập này?');">{% csrf_token %}
+        <button class="btn btn-sm btn-ghost" title="Xóa"><i class="bi bi-trash"></i></button></form>
+    </div>
+  </div>
+  {% endfor %}
+  <form method="post" action="{% url 'recovery_workout_add' %}" class="{% if workouts %}mt-3 pt-3 border-top{% endif %}">
+    <div class="fw-bold mb-2">Thêm buổi tập</div>
+    {% csrf_token %}
+    {% include 'tracker/_recovery_workout_fields.html' with form=workout_form %}
+    <button class="btn btn-brand mt-3"><i class="bi bi-plus-lg me-1"></i>Thêm buổi tập</button>
+  </form>
+</div>
+
+<script>
+document.querySelectorAll('.rec-quick').forEach(function (box) {
+  var input = document.getElementById(box.dataset.target);
+  box.querySelectorAll('button[data-add]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = Math.round(((parseFloat(input.value) || 0) + parseFloat(b.dataset.add)) * 100) / 100;
+      input.value = Math.min(v, 10);
+    });
+  });
+});
+</script>
+{% endblock %}

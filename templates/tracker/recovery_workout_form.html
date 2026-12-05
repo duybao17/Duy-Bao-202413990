@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Sửa buổi tập{% endblock %}
+{% block content %}
+<section class="hero mb-4">
+  <h2>Sửa buổi tập</h2>
+  <p class="mb-0">Ngày {{ workout.date|date:'d/m/Y' }}</p>
+</section>
+<form method="post" class="card-soft p-4 mb-3">
+  {% csrf_token %}
+  {% include 'tracker/_recovery_workout_fields.html' %}
+  <div class="d-flex gap-2 mt-3">
+    <button class="btn btn-brand">Lưu</button>
+    <a class="btn btn-ghost" href="{{ back }}">Hủy</a>
+  </div>
+</form>
+{% endblock %}
