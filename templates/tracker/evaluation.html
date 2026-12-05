@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Đánh giá{% endblock %}
+{% block content %}
+<section class="hero mb-4">
+  <h2>Đánh giá</h2>
+  <p>Kết quả và gợi ý từ dữ liệu ăn uống, giấc ngủ và tập luyện.</p>
+  <div class="btn-group" role="group" aria-label="Chế độ xem">
+    <a class="btn {% if mode == 'day' %}btn-brand{% else %}btn-ghost{% endif %}" href="{{ day_url }}">Ngày</a>
+    <a class="btn {% if mode == 'week' %}btn-brand{% else %}btn-ghost{% endif %}" href="{{ week_url }}">Tuần</a>
+  </div>
+  <a class="btn btn-ghost ms-2" href="{{ record_url }}"><i class="bi bi-pencil-square me-1"></i>Nhập dữ liệu</a>
+</section>
+
+<div class="card-soft p-3 mb-4 d-flex align-items-center justify-content-between gap-2">
+  <a class="btn btn-ghost" href="{{ prev_url }}" title="{% if mode == 'week' %}Tuần trước{% else %}Hôm trước{% endif %}"><i class="bi bi-chevron-left"></i></a>
+  <form method="get" class="d-flex flex-wrap align-items-center justify-content-center gap-2">
+    <input type="hidden" name="mode" value="{{ mode }}">
+    <input type="date" class="form-control" name="date" value="{{ day|date:'Y-m-d' }}" onchange="this.form.submit()" style="width:auto">
+    {% if mode == 'week' %}<span class="note">Tuần {{ start|date:'d/m' }} – {{ end|date:'d/m/Y' }}</span>{% endif %}
+    {% if day != today %}<a class="btn btn-ghost" href="{{ now_url }}">Hôm nay</a>{% endif %}
+  </form>
+  <a class="btn btn-ghost" href="{{ next_url }}" title="{% if mode == 'week' %}Tuần sau{% else %}Hôm sau{% endif %}"><i class="bi bi-chevron-right"></i></a>
+</div>
+
+{% if ev.state == 'no_profile' %}
+<div class="card-soft p-4 mb-4"><p class="mb-0 fs-5">Chưa có hồ sơ cơ thể. <a href="{% url 'profile' %}">Tạo hồ sơ</a> để xem đánh giá.</p></div>
+{% elif ev.state == 'age' %}
+<div class="card-soft p-4 mb-4"><p class="mb-0 fs-5">Chưa áp dụng cho độ tuổi này.</p></div>
+{% elif ev.empty %}
+<div class="card-soft p-4 mb-4"><p class="mb-0 fs-5">Chưa có dữ liệu tuần này.</p></div>
+{% else %}
+
+<div class="ev-hero ev-{{ ev.status }} mb-4">
+  <div class="ev-score"><span>{{ ev.ok_count }}</span>/{{ ev.total }}<small>tiêu chí đạt</small></div>
+  <div>
+    <div class="ev-headline">{{ ev.headline }}</div>
+    {% if mode == 'day' %}<div class="ev-sub">Tải tập: {{ ev.load_label }}{% if ev.minutes %} ({{ ev.minutes }} phút){% endif %}</div>{% endif %}
+  </div>
+</div>
+
+<div class="card-soft p-3 p-md-4 mb-4">
+  {% for r in ev.rows %}
+  <div class="ev-row">
+    <span class="ev-icon ev-icon-{{ r.key }}"><i class="bi {{ r.icon }}"></i></span>
+    <div class="ev-main">
+      <div class="ev-name">{{ r.label }}{% if r.meta %}<small>{{ r.meta }}</small>{% endif %}</div>
+      {% if r.text and r.status != 'none' and r.text != r.verdict %}<div class="ev-result">{{ r.text }}</div>{% endif %}
+      {% if r.note %}<div class="ev-result">{{ r.note }}</div>{% endif %}
+      {% if r.items %}<div class="ev-items">{% for it in r.items %}<span>{{ it }}</span>{% endfor %}</div>{% endif %}
+    </div>
+    <span class="ev-chip ev-{{ r.status }}">{{ r.verdict }}</span>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="ev-tips mb-4">
+  <div class="ev-tips-title"><i class="bi bi-stars"></i> {% if mode == 'week' %}Gợi ý tuần này{% else %}Gợi ý hôm nay{% endif %}</div>
+  {% for t in ev.tips %}<div class="ev-tip">- {{ t }}</div>{% endfor %}
+</div>
+
+{% if mode == 'week' %}
+<div class="card-soft p-4 mb-4">
+  <div class="ev-goal-title"><i class="bi bi-signpost-split"></i> Lộ trình theo mục tiêu: {{ ev.goal_title|lower }}</div>
+  {% for r in ev.roadmap %}
+  <div class="ev-line">
+    <span class="ev-mark ev-{{ r.status }}">{% if r.status == 'ok' %}&#10003;{% elif r.status == 'warn' %}!{% else %}&ndash;{% endif %}</span>
+    <span>- {{ r.label }}{% if r.text and r.text != 'Đủ' %} <span class="ev-line-res">{{ r.text }}</span>{% endif %}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<p class="note mb-0">Chỉ mang tính tham khảo, không phải lời khuyên y tế.</p>
+{% endif %}
+{% endblock %}

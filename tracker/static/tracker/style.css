@@ -167,11 +167,12 @@ html:not(.js) .mex-default { display: none; }
 #mexplain.has-sel .mex-default { display: none; }
 
 
-/* ---- navbar with 7 items: collapses below 1200px, tighter links when expanded ---- */
+/* ---- navbar with 8 items: collapses below 1200px, tighter links when expanded ---- */
 .app-nav .navbar-toggler { border-color: rgba(241, 220, 198, .45); }
 .app-nav .navbar-collapse.show .navbar-nav, .app-nav .navbar-collapse.collapsing .navbar-nav { padding-top: .6rem; }
 @media (min-width: 1200px) {
-  .app-nav .nav-link { padding: .45rem .8rem; white-space: nowrap; }
+  .app-nav .nav-link { padding: .4rem .6rem; font-size: .9rem; white-space: nowrap; }
+  .app-nav .nav-link i { margin-right: .25rem !important; }
 }
 
 /* ---- recovery page (Hồi phục): sleep, water, workouts ---- */
@@ -205,3 +206,45 @@ html:not(.js) .mex-default { display: none; }
 .rec-meta { font-size: .85rem; font-weight: 600; color: var(--muted); }
 .rec-meta .none { opacity: .7; }
 .rec-today { background: #fff3e3; }
+
+/* ---- Evaluation page (/evaluation/) ---- */
+.ev-hero { display: flex; align-items: center; gap: 1.4rem; padding: 1.6rem 1.8rem; border-radius: var(--radius); background: #f1ebe3; }
+.ev-hero.ev-ok { background: #dcf7e8; }
+.ev-hero.ev-warn { background: #ffe6dc; }
+.ev-score { font-size: 1.6rem; font-weight: 800; line-height: 1; white-space: nowrap; }
+.ev-score span { font-size: 3.4rem; }
+.ev-score small { display: block; font-size: .85rem; font-weight: 700; color: var(--muted); margin-top: .3rem; }
+.ev-hero.ev-ok .ev-score { color: #1fae5c; }
+.ev-hero.ev-warn .ev-score { color: var(--orange); }
+.ev-headline { font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; }
+.ev-sub { font-weight: 600; color: var(--muted); margin-top: .2rem; }
+.ev-row { display: flex; align-items: center; gap: 1rem; padding: .85rem 0; border-top: 1px solid #f1e7da; }
+.ev-row:first-child { border-top: 0; }
+.ev-icon { flex: 0 0 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 1.4rem; background: #ffe6dc; color: var(--orange); }
+.ev-icon-protein, .ev-icon-tier, .ev-icon-nutrition { background: #dcf7e8; color: #1fae5c; }
+.ev-icon-carb, .ev-icon-water { background: #d9f6f9; color: #0aa7b6; }
+.ev-icon-sleep, .ev-icon-muscles { background: #f0e1fa; color: var(--purple); }
+.ev-main { flex: 1; min-width: 0; }
+.ev-name { font-weight: 800; font-size: 1.1rem; }
+.ev-name small { font-weight: 600; font-size: .78rem; color: var(--muted); margin-left: .5rem; }
+.ev-result { font-weight: 700; color: var(--muted); }
+.ev-items { display: flex; flex-wrap: wrap; gap: .3rem .5rem; margin-top: .25rem; }
+.ev-items span { font-size: .82rem; font-weight: 700; padding: .1rem .6rem; border-radius: 999px; background: #fff3e3; color: var(--brown); }
+.ev-chip { padding: .4rem 1.1rem; border-radius: 999px; font-size: 1rem; font-weight: 800; background: #eee6dc; color: var(--muted); white-space: nowrap; }
+.ev-chip.ev-ok { background: #dcf7e8; color: #1fae5c; }
+.ev-chip.ev-warn { background: #ffe6dc; color: var(--orange); }
+.ev-tips { background: var(--brown); color: #fff3e3; border-radius: var(--radius); padding: 1.5rem 1.8rem; }
+.ev-tips-title { font-weight: 800; font-size: 1.15rem; margin-bottom: .7rem; color: #ffd9b8; }
+.ev-tips-title i { color: var(--orange); margin-right: .35rem; }
+.ev-tip { font-size: 1.2rem; font-weight: 700; padding: .25rem 0; }
+.ev-goal-title { font-weight: 800; font-size: 1.1rem; margin-bottom: .6rem; }
+.ev-goal-title i { color: var(--orange); margin-right: .35rem; }
+.ev-line { display: flex; align-items: center; gap: .7rem; padding: .4rem 0; font-weight: 700; font-size: 1.02rem; }
+.ev-line-res { font-weight: 700; color: var(--muted); font-size: .9rem; margin-left: .4rem; }
+.ev-mark { flex: 0 0 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: #eee6dc; color: var(--muted); }
+.ev-mark.ev-ok { background: #dcf7e8; color: #1fae5c; }
+.ev-mark.ev-warn { background: #ffe6dc; color: var(--orange); }
+@media (max-width: 575px) {
+  .ev-hero { flex-direction: column; align-items: flex-start; gap: .8rem; padding: 1.3rem; }
+  .ev-chip { padding: .3rem .8rem; font-size: .9rem; }
+}

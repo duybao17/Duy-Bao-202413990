@@ -5,6 +5,7 @@
     <a class="btn {% if mode == 'day' %}btn-brand{% else %}btn-ghost{% endif %}" href="{{ day_url }}">Ngày</a>
     <a class="btn {% if mode == 'week' %}btn-brand{% else %}btn-ghost{% endif %}" href="{{ week_url }}">Tuần</a>
   </div>
+  <a class="btn btn-ghost ms-2" href="{% url 'evaluation' %}?mode={{ mode }}&date={{ day|date:'Y-m-d' }}"><i class="bi bi-clipboard2-pulse me-1"></i>Xem đánh giá</a>
 </section>
 
 <div class="card-soft p-3 mb-4 d-flex align-items-center justify-content-between gap-2">
