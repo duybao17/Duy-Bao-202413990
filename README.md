@@ -141,14 +141,4 @@ Mức tải tập theo tổng số phút: nghỉ (0), nhẹ (dưới 45), vừa 
 
 ## 8. Demo của hệ thống
 
-Bản demo chạy trên máy cục bộ tại [http://nutrition-recovery-baodd-bk.test:8001/](http://nutrition-recovery-baodd-bk.test:8001/). Hồ sơ mẫu: nam, 24 tuổi, 172 cm, 68 kg, vận động vừa, mục tiêu tăng cơ. Dữ liệu ăn uống, giấc ngủ, nước và tập luyện được tạo mẫu cho tuần 30/11 – 05/12/2026.
-
-| Chức năng | Liên kết |
-|---|---|
-| Mục tiêu dinh dưỡng | [/](http://nutrition-recovery-baodd-bk.test:8001/) |
-| Nhật ký bữa ăn | [/meals/?date=2026-12-05](http://nutrition-recovery-baodd-bk.test:8001/meals/?date=2026-12-05) |
-| Thống kê tuần | [/stats/?mode=week&date=2026-12-05](http://nutrition-recovery-baodd-bk.test:8001/stats/?mode=week&date=2026-12-05) |
-| Hồi phục theo tuần | [/recovery/?mode=week&date=2026-12-05](http://nutrition-recovery-baodd-bk.test:8001/recovery/?mode=week&date=2026-12-05) |
-| Đánh giá theo ngày | [/evaluation/?mode=day&date=2026-12-04](http://nutrition-recovery-baodd-bk.test:8001/evaluation/?mode=day&date=2026-12-04) |
-| Đánh giá theo tuần | [/evaluation/?mode=week&date=2026-12-05](http://nutrition-recovery-baodd-bk.test:8001/evaluation/?mode=week&date=2026-12-05) |
-| Chỉ số cơ thể | [/metrics/?date=2026-12-05](http://nutrition-recovery-baodd-bk.test:8001/metrics/?date=2026-12-05) |
+[http://nutrition-recovery-baodd-bk.test:8001/](http://nutrition-recovery-baodd-bk.test:8001/)
