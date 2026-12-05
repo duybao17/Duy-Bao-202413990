@@ -57,20 +57,9 @@ Dữ liệu thực phẩm lấy từ bộ SR Legacy (phát hành tháng 04/2018)
 
 Theo trang chủ FoodData Central (truy cập ngày 2026-12-02), USDA tuyên bố: *"USDA FoodData Central data are in the public domain and they are not copyrighted"*. Dữ liệu được công bố theo **CC0 1.0 Universal** và *"No permission is needed for their use, but we request that users list FoodData Central as the source of the data"*.
 
-Như vậy, dữ liệu có thể được truy cập, sử dụng, chỉnh sửa và đưa lên GitHub mà không cần xin phép. Dự án vẫn ghi rõ nguồn theo đề nghị của USDA, xem mục 5.5.
+Như vậy, dữ liệu có thể được truy cập, sử dụng, chỉnh sửa và đưa lên GitHub mà không cần xin phép. Dự án vẫn ghi rõ nguồn theo đề nghị của USDA, xem mục 5.4.
 
-### 5.3 Nội dung đã chỉnh sửa
-
-Dữ liệu trong thư mục `data/` đã được dự án xử lý lại và không còn giống hệt bản gốc của USDA. Các thay đổi gồm:
-
-\- Chỉ giữ lại 7 chỉ tiêu: năng lượng (kcal), protein, carb, fat, chất xơ, đường và natri.  
-\- Mỗi thực phẩm nằm trên một dòng, giá trị quy về 100 g.  
-\- Bổ sung trường `state` (raw, cooked, other), được xác định từ tên thực phẩm.  
-\- Chọn 306 nguyên liệu phổ biến thuộc 15 nhóm (163 sống, 63 chín, 80 khác) cùng 775 đơn vị quy đổi ra gram như chén, miếng. Cách chọn được mô tả trong `scripts/build_food_csv.py`: chỉ lấy nguyên liệu, bỏ sản phẩm mang nhãn hiệu, món chế biến sẵn và các dòng trùng nhau chỉ khác cấp loại.  
-\- Bổ sung tên tiếng Việt cho từng nguyên liệu (`data/food_names_vi.csv`) để tìm kiếm được cả khi gõ có dấu lẫn không dấu. Tên 15 nhóm thực phẩm cũng được dịch khi hiển thị (`tracker/services/categories.py`), còn cơ sở dữ liệu giữ tên gốc của USDA để đối chiếu. Phần dịch do dự án tự thực hiện, chỉ áp dụng cho tên gọi và không động đến số liệu dinh dưỡng.  
-\- Ô nào USDA để trống thì giữ nguyên là trống, không điền 0 hay số ước lượng.  
-
-### 5.4 Tính minh bạch và khả năng kiểm chứng
+### 5.3 Tính minh bạch và khả năng kiểm chứng
 
 | Yêu cầu | Cách đáp ứng |
 |---|---|
@@ -83,11 +72,11 @@ Dữ liệu trong thư mục `data/` đã được dự án xử lý lại và k
 
 Để tự kiểm tra, lấy một `fdc_id` bất kỳ trong `data/foods_sr_legacy.csv`, rồi tìm cùng mã đó trong `food.csv` và `food_nutrient.csv` của bản tải từ USDA (mã chất: 1008 năng lượng, 1003 protein, 1005 carb, 1004 fat). Các giá trị sẽ khớp nhau.
 
-### 5.5 Trích dẫn
+### 5.4 Trích dẫn
 
 U.S. Department of Agriculture, Agricultural Research Service, Beltsville Human Nutrition Research Center. FoodData Central. [Internet]. [cited 2026-12-02]. Available from https://fdc.nal.usda.gov/.
 
-### 5.6 Hạn chế
+### 5.5 Hạn chế
 
 \- Cơ sở dữ liệu chỉ có nguyên liệu, không có món đã nấu như thịt kho tàu hay canh chua. Người dùng nhập từng nguyên liệu của bữa ăn, hoặc tạo món riêng bằng chức năng "món tự tạo".  
 \- SR Legacy thiếu một số nguyên liệu quen thuộc ở Việt Nam, chẳng hạn rau muống. Những nguyên liệu này cần được thêm bằng "món tự tạo".  
